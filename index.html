@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Lumena — Visual Bible & Cinema</title>
+  <title>KoraBible — Visual Bible & Cinema</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -322,8 +322,8 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark">L</div>
-      <span>Lumena</span>
+      <div class="brand-mark">K</div>
+      <span>KoraBible</span>
     </div>
     <nav class="nav-tabs" aria-label="Main">
       <button class="nav-btn active" data-view="read">Read</button>
@@ -423,11 +423,11 @@
       <div class="hero-banner">
         <div>
           <h1>Watch the Bible Come Alive</h1>
-          <p>Jump straight into word-for-word Gospel &amp; Acts films synced by chapter, or watch animated visual guides across 26 books of Scripture.</p>
+          <p>Jump straight into word-for-word Gospel &amp; Acts films synced by chapter, or watch animated visual guides across 29 books of Scripture.</p>
         </div>
         <div class="stats-row">
           <div class="stat-pill"><strong id="statFilms">3</strong><span>Full Movies</span></div>
-          <div class="stat-pill"><strong id="statGuides">26</strong><span>Guided Books</span></div>
+          <div class="stat-pill"><strong id="statGuides">29</strong><span>Guided Books</span></div>
         </div>
       </div>
 
@@ -723,7 +723,7 @@
       { day:7, title:'All Things Made New', ref:'Revelation 21', book:'REV', ch:21, mode:'split', vtype:'overview', desc:'Heaven and earth reunited—paired with Revelation 12–22 guide.' }
     ];
 
-    const STORE_KEY = 'lumena_bible_v2';
+    const STORE_KEY = 'korabible_v2';
     const defaultState = {
       theme: 'parchment', book: 'JHN', ch: 1, trans: 'BSB', mode: 'split', vtype: 'movie',
       sans: false, fontSize: 23,
@@ -732,6 +732,7 @@
     };
     let state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORE_KEY) || '{}'));
     const cache = new Map();
+    let currentContent = [];
     let currentVerses = [];
     let selectedVerseNum = null;
     let activeCardPalette = 'burgundy';
@@ -884,7 +885,7 @@
           </div>
         </div>`;
         $('videoTitle').textContent = `${b.name} Visual Search`;
-        $('videoDesc').textContent = `Try Matthew or John for exact chapter-synced live-action movies, or explore all 26 guided books in the Watch tab.`;
+        $('videoDesc').textContent = `Try Matthew or John for exact chapter-synced live-action movies, or explore all ${Object.keys(OVERVIEWS).length} guided books in the Watch tab.`;
       }
       $('openYtBtn').onclick = () => window.open(ytWatchUrl, '_blank', 'noopener,noreferrer');
     }
@@ -894,8 +895,38 @@
       return h ? `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}` : `${m}:${String(s).padStart(2,'0')}`;
     }
 
+    function renderVerses() {
+      const cont = $('verseContainer');
+      currentVerses = [];
+      const q = $('chapterSearch').value.trim().toLowerCase();
+      const html = currentContent.map(item => {
+        if (item.type === 'heading') {
+          return `<h3 class="sec-heading">${esc((item.content || []).join(' '))}</h3>`;
+        }
+        if (item.type === 'hebrew_subtitle') {
+          return `<p class="hebrew-sub">${esc((item.content || []).join(' '))}</p>`;
+        }
+        if (item.type === 'verse') {
+          const num = item.number;
+          const txt = extractVerseText(item.content);
+          currentVerses.push({ num, txt });
+          const vk = verseKey(state.book, state.ch, num);
+          const hl = state.highlights[vk] ? `hl-${state.highlights[vk]}` : '';
+          const hit = q && txt.toLowerCase().includes(q) ? 'search-hit' : '';
+          const sel = num === selectedVerseNum ? 'selected' : '';
+          const marks = `${state.bookmarks[vk] ? '🔖' : ''}${state.notes[vk] ? '📝' : ''}`;
+          return `<span class="verse ${hl} ${hit} ${sel}" data-v="${num}"><sup class="vnum">${num}</sup>${esc(txt)}${marks ? `<sup class="vmark">${marks}</sup>` : ''} </span>`;
+        }
+        return '';
+      }).join('');
+      cont.innerHTML = html || '<p style="color:var(--muted)">No verses returned for this translation. Try switching to BSB or WEB.</p>';
+      cont.querySelectorAll('.verse').forEach(el => el.onclick = () => selectVerse(Number(el.dataset.v), el));
+      $('readStatus').textContent = `${currentVerses.length} verses · ${state.trans}`;
+    }
+
     async function renderChapter() {
       stopSpeak();
+      clearVerseSelection();
       const b = bookObj(state.book);
       $('chapterKicker').textContent = `${b.t === 'OT' ? 'Old Testament' : 'New Testament'} · ${b.ch} chapters`;
       $('chapterTitle').textContent = `${b.name} ${state.ch}`;
@@ -916,32 +947,11 @@
       cont.textContent = 'Loading Scripture…';
       try {
         const data = await fetchChapter(state.trans, state.book, state.ch);
-        const content = (data.chapter && data.chapter.content) || [];
-        currentVerses = [];
-        const q = $('chapterSearch').value.trim().toLowerCase();
-        const html = content.map(item => {
-          if (item.type === 'heading') {
-            return `<h3 class="sec-heading">${esc((item.content || []).join(' '))}</h3>`;
-          }
-          if (item.type === 'hebrew_subtitle') {
-            return `<p class="hebrew-sub">${esc((item.content || []).join(' '))}</p>`;
-          }
-          if (item.type === 'verse') {
-            const num = item.number;
-            const txt = extractVerseText(item.content);
-            currentVerses.push({ num, txt });
-            const vk = verseKey(state.book, state.ch, num);
-            const hl = state.highlights[vk] ? `hl-${state.highlights[vk]}` : '';
-            const hit = q && txt.toLowerCase().includes(q) ? 'search-hit' : '';
-            const marks = `${state.bookmarks[vk] ? '🔖' : ''}${state.notes[vk] ? '📝' : ''}`;
-            return `<span class="verse ${hl} ${hit}" data-v="${num}"><sup class="vnum">${num}</sup>${esc(txt)}${marks ? `<sup class="vmark">${marks}</sup>` : ''} </span>`;
-          }
-          return '';
-        }).join('');
-        cont.innerHTML = html || '<p style="color:var(--muted)">No verses returned for this translation. Try switching to BSB or WEB.</p>';
-        cont.querySelectorAll('.verse').forEach(el => el.onclick = () => selectVerse(Number(el.dataset.v), el));
-        $('readStatus').textContent = `${currentVerses.length} verses · ${state.trans}`;
+        currentContent = (data.chapter && data.chapter.content) || [];
+        renderVerses();
       } catch (e) {
+        currentContent = [];
+        currentVerses = [];
         cont.innerHTML = `<p style="color:var(--muted)">Could not load ${esc(b.name)} ${state.ch} (${esc(e.message)}). Check your internet connection or switch translation.</p>`;
       }
       save();
@@ -1049,13 +1059,17 @@
           $('ambientBtn').textContent = 'Sound On';
         } catch (_) { toast('Audio blocked by browser.'); }
       } else {
-        if (ambientGain && ambientCtx) {
-          ambientGain.gain.exponentialRampToValueAtTime(0.0001, ambientCtx.currentTime + 0.4);
-          setTimeout(() => { ambientCtx.close(); ambientCtx = null; }, 450);
-        }
+        const ctxToClose = ambientCtx;
+        const gainToFade = ambientGain;
+        ambientCtx = null;
+        ambientGain = null;
         ambientOn = false;
         $('ambientBtn').classList.remove('on');
         $('ambientBtn').textContent = 'Sound';
+        if (gainToFade && ctxToClose) {
+          gainToFade.gain.exponentialRampToValueAtTime(0.0001, ctxToClose.currentTime + 0.4);
+          setTimeout(() => { ctxToClose.close().catch(() => {}); }, 450);
+        }
       }
     }
 
@@ -1095,6 +1109,9 @@
 
     /* Watch Library */
     function renderLibrary() {
+      $('statFilms').textContent = Object.values(MOVIES).filter(m => !m.onlyCh).length;
+      $('statGuides').textContent = Object.keys(OVERVIEWS).length;
+
       $('movieLibrary').innerHTML = Object.entries(MOVIES).map(([bid, m]) => `
         <div class="item-card">
           <div>
@@ -1103,13 +1120,13 @@
               <span class="thumb-badge">${esc(m.duration)}</span>
             </div>
             <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
-              <span class="tag">${m.chapters ? 'Chapter-Synced' : 'Full Film'}</span>
+              <span class="tag">${m.chapters ? 'Chapter-Synced' : (m.onlyCh ? 'Preview Clip' : 'Full Film')}</span>
             </div>
             <h3 style="margin:6px 0 4px;font-size:1.02rem;">${esc(m.title)}</h3>
             <p style="font-size:.82rem;color:var(--muted);line-height:1.45;">${esc(m.desc)}</p>
           </div>
           <div style="display:flex;gap:8px;">
-            <button class="btn-primary" style="flex:1;" onclick="goTo('${bid}',1,'watch','movie')">Watch Movie</button>
+            <button class="btn-primary" style="flex:1;" onclick="goTo('${bid}',1,'watch','movie')">Watch</button>
             <button class="btn-ghost" onclick="goTo('${bid}',1,'split','movie')">Split Mode</button>
           </div>
         </div>
@@ -1253,7 +1270,7 @@
 
       ctx.globalAlpha = 0.65;
       ctx.font = '500 20px Inter, system-ui, sans-serif';
-      ctx.fillText('LUMENA · VISUAL BIBLE', 540, 986);
+      ctx.fillText('KORABIBLE · VISUAL BIBLE', 540, 986);
       ctx.globalAlpha = 1;
     }
 
@@ -1264,7 +1281,7 @@
     $('bookSelect').onchange = e => { state.book = e.target.value; state.ch = 1; renderChapter(); };
     $('chapterSelect').onchange = e => { state.ch = Number(e.target.value); renderChapter(); };
     $('transSelect').onchange = e => { state.trans = e.target.value; renderChapter(); };
-    $('chapterSearch').oninput = () => renderChapter();
+    $('chapterSearch').oninput = () => renderVerses();
     $('prevChBtn').onclick = () => stepChapter(-1);
     $('nextChBtn').onclick = () => stepChapter(1);
     $('vidPrevBtn').onclick = () => stepChapter(-1);
@@ -1288,18 +1305,18 @@
     document.querySelectorAll('.swatch').forEach(sw => sw.onclick = () => {
       if (!selectedVerseNum) return;
       state.highlights[verseKey(state.book, state.ch, selectedVerseNum)] = sw.dataset.hl;
-      save(); renderChapter(); toast('Verse highlighted');
+      save(); renderVerses(); toast('Verse highlighted');
     });
     $('vbClearHl').onclick = () => {
       if (!selectedVerseNum) return;
       delete state.highlights[verseKey(state.book, state.ch, selectedVerseNum)];
-      save(); renderChapter();
+      save(); renderVerses();
     };
     $('vbBookmark').onclick = () => {
       if (!selectedVerseNum) return;
       const vk = verseKey(state.book, state.ch, selectedVerseNum);
       if (state.bookmarks[vk]) delete state.bookmarks[vk]; else state.bookmarks[vk] = true;
-      save(); renderChapter(); toast(state.bookmarks[vk] ? 'Bookmarked' : 'Bookmark removed');
+      save(); renderVerses(); toast(state.bookmarks[vk] ? 'Bookmarked' : 'Bookmark removed');
     };
     $('vbNote').onclick = () => {
       if (!selectedVerseNum) return;
@@ -1313,7 +1330,7 @@
       const vk = verseKey(state.book, state.ch, selectedVerseNum);
       const val = $('noteModalInput').value.trim();
       if (val) state.notes[vk] = val; else delete state.notes[vk];
-      save(); closeModal('noteModal'); renderChapter(); toast('Note saved');
+      save(); closeModal('noteModal'); renderVerses(); toast('Note saved');
     };
     $('vbCard').onclick = () => { openModal('cardModal'); drawVerseCard(); };
     document.querySelectorAll('#cardPaletteBtns [data-pal]').forEach(btn => btn.onclick = () => {
@@ -1323,7 +1340,7 @@
     });
     $('downloadCardBtn').onclick = () => {
       const a = document.createElement('a');
-      a.download = `${state.book}-${state.ch}-${selectedVerseNum}.png`;
+      a.download = `korabible-${state.book}-${state.ch}-${selectedVerseNum}.png`;
       a.href = $('verseCanvas').toDataURL('image/png');
       a.click();
     };
@@ -1344,7 +1361,7 @@
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'lumena-bible-backup.json';
+      a.download = 'korabible-backup.json';
       a.click();
     };
     $('importInput').onchange = e => {
