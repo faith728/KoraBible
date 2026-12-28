@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="burgundy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#19050E" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KoraBible" />
+  <title>KoraBible — Daily Scripture &amp; Quiet Sanctuary</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =================================================================
+       THEMES: Starlight Burgundy (Default) · Ivory Sanctuary · Midnight
+    ================================================================= */
+    :root, [data-theme="burgundy"] {
+      --bg-base: #13030A;
+      --bg-gradient:
+        radial-gradient(ellipse 80% 55% at 15% 6%, rgba(157, 23, 77, 0.44) 0%, transparent 62%),
+        radial-gradient(ellipse 65% 48% at 88% 12%, rgba(244, 114, 182, 0.22) 0%, transparent 58%),
+        radial-gradient(ellipse 55% 42% at 76% 84%, rgba(136, 19, 55, 0.4) 0%, transparent 64%),
+        linear-gradient(155deg, #16040D 0%, #270715 44%, #380A1F 74%, #17040D 100%);
+      --ribbon-a: rgba(255, 240, 247, 0.1);
+      --ribbon-b: rgba(244, 114, 182, 0.14);
+      --star-opacity: 0.95;
+      --surface: rgba(39, 8, 22, 0.62);
+      --surface-strong: rgba(26, 5, 14, 0.92);
+      --surface-soft: rgba(255, 249, 251, 0.06);
+      --surface-hover: rgba(255, 249, 251, 0.11);
+      --text: #FFF9FB;
+      --text-soft: rgba(255, 244, 249, 0.8);
+      --text-muted: rgba(255, 226, 238, 0.56);
+      --accent: #F9A8D4;
+      --accent-strong: #F472B6;
+      --accent-text: #2B0717;
+      --btn-primary-bg: linear-gradient(135deg, #FFFFFF 0%, #FFE6F0 65%, #FBCFE8 100%);
+      --btn-primary-text: #2B0717;
+      --border: rgba(255, 249, 251, 0.14);
+      --border-strong: rgba(249, 168, 212, 0.46);
+      --nav-bg: rgba(18, 3, 10, 0.82);
+      --shadow: 0 24px 54px -20px rgba(0, 0, 0, 0.8);
+      --hl-rose: rgba(244, 114, 182, 0.28);
+      --hl-gold: rgba(251, 191, 36, 0.24);
+      --hl-pearl: rgba(255, 249, 251, 0.19);
+      --hl-blush: rgba(251, 113, 133, 0.26);
+    }
+
+    [data-theme="ivory"] {
+      --bg-base: #FBF6F0;
+      --bg-gradient:
+        radial-gradient(ellipse 80% 52% at 14% 6%, rgba(244, 216, 184, 0.52) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 48% at 88% 12%, rgba(244, 194, 206, 0.36) 0%, transparent 58%),
+        linear-gradient(160deg, #FDF9F4 0%, #F7EFE5 52%, #F3E8DE 100%);
+      --ribbon-a: rgba(255, 255, 255, 0.65);
+      --ribbon-b: rgba(217, 179, 130, 0.16);
+      --star-opacity: 0.2;
+      --surface: rgba(255, 252, 248, 0.82);
+      --surface-strong: rgba(255, 251, 246, 0.96);
+      --surface-soft: rgba(96, 45, 58, 0.055);
+      --surface-hover: rgba(96, 45, 58, 0.1);
+      --text: #2D161E;
+      --text-soft: rgba(45, 22, 30, 0.82);
+      --text-muted: rgba(88, 52, 64, 0.62);
+      --accent: #9D174D;
+      --accent-strong: #BE185D;
+      --accent-text: #FFFFFF;
+      --btn-primary-bg: linear-gradient(135deg, #5C1130 0%, #881337 100%);
+      --btn-primary-text: #FFF9FB;
+      --border: rgba(92, 17, 48, 0.14);
+      --border-strong: rgba(157, 23, 77, 0.38);
+      --nav-bg: rgba(252, 247, 241, 0.86);
+      --shadow: 0 20px 44px -22px rgba(72, 24, 40, 0.22);
+      --hl-rose: rgba(244, 114, 182, 0.28);
+      --hl-gold: rgba(245, 158, 11, 0.25);
+      --hl-pearl: rgba(148, 163, 184, 0.22);
+      --hl-blush: rgba(251, 113, 133, 0.24);
+    }
+
+    [data-theme="midnight"] {
+      --bg-base: #070B18;
+      --bg-gradient:
+        radial-gradient(ellipse 80% 55% at 18% 8%, rgba(49, 46, 129, 0.42) 0%, transparent 62%),
+        radial-gradient(ellipse 68% 48% at 86% 14%, rgba(139, 92, 246, 0.22) 0%, transparent 60%),
+        radial-gradient(ellipse 52% 40% at 72% 84%, rgba(30, 58, 138, 0.34) 0%, transparent 64%),
+        linear-gradient(155deg, #070A16 0%, #0E152E 50%, #161433 100%);
+      --ribbon-a: rgba(224, 231, 255, 0.08);
+      --ribbon-b: rgba(167, 139, 250, 0.12);
+      --star-opacity: 1;
+      --surface: rgba(17, 24, 52, 0.68);
+      --surface-strong: rgba(12, 17, 38, 0.94);
+      --surface-soft: rgba(224, 231, 255, 0.06);
+      --surface-hover: rgba(224, 231, 255, 0.12);
+      --text: #F5F7FF;
+      --text-soft: rgba(228, 233, 255, 0.8);
+      --text-muted: rgba(186, 198, 238, 0.56);
+      --accent: #C4B5FD;
+      --accent-strong: #A78BFA;
+      --accent-text: #0F1028;
+      --btn-primary-bg: linear-gradient(135deg, #FFFFFF 0%, #EDE9FE 68%, #DDD6FE 100%);
+      --btn-primary-text: #161334;
+      --border: rgba(224, 231, 255, 0.14);
+      --border-strong: rgba(196, 181, 253, 0.45);
+      --nav-bg: rgba(8, 11, 26, 0.84);
+      --shadow: 0 24px 54px -20px rgba(0, 0, 0, 0.85);
+      --hl-rose: rgba(244, 114, 182, 0.25);
+      --hl-gold: rgba(251, 191, 36, 0.22);
+      --hl-pearl: rgba(224, 231, 255, 0.18);
+      --hl-blush: rgba(167, 139, 250, 0.28);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg-base);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: color 0.3s ease, background 0.3s ease;
+    }
+
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: var(--bg-gradient);
+      transition: background 0.4s ease;
+    }
+    .silk-ribbon {
+      position: fixed;
+      inset: -20%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.38;
+      background:
+        linear-gradient(122deg, transparent 28%, var(--ribbon-a) 42%, var(--ribbon-b) 48%, transparent 62%),
+        linear-gradient(140deg, transparent 54%, var(--ribbon-a) 61%, transparent 69%);
+      filter: blur(28px);
+      animation: silkDrift 22s ease-in-out infinite alternate;
+    }
+    @keyframes silkDrift {
+      0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+      100% { transform: translate3d(2%, 2%, 0) scale(1.06); }
+    }
+    #starsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: var(--star-opacity);
+      transition: opacity 0.4s ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .silk-ribbon { animation: none; }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Typography helpers */
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 17px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-glass {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .btn-glass:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .btn-glass.active {
+      background: var(--accent-strong);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+    .btn-sm { padding: 7px 13px; font-size: 0.78rem; }
+    .btn-icon { width: 36px; height: 36px; padding: 0; border-radius: 50%; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px clamp(14px, 4vw, 44px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+    }
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--text);
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    @media (min-width: 860px) { .desktop-nav { display: flex; } }
+    .nav-tab {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .search-bar {
+      display: none;
+      position: relative;
+      width: 210px;
+    }
+    @media (min-width: 1120px) { .search-bar { display: block; } }
+    .search-bar input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      outline: none;
+    }
+    .search-bar input::placeholder { color: var(--text-muted); }
+    .search-bar input:focus { border-color: var(--border-strong); }
+    .search-bar svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      pointer-events: none;
+    }
+
+    /* Ambient Popover */
+    .ambient-wrap { position: relative; }
+    .ambient-panel {
+      position: absolute;
+      right: 0;
+      top: 46px;
+      width: 248px;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--surface-strong);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 60;
+    }
+    .ambient-panel.open { display: flex; }
+    .ambient-panel h4 { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+    .ambient-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .ambient-opt {
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-soft);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .ambient-opt.active {
+      border-color: var(--border-strong);
+      background: var(--accent-strong);
+      color: var(--accent-text);
+    }
+    .ambient-panel input[type="range"] { width: 100%; accent-color: var(--accent-strong); }
+
+    /* Mobile Bottom Tab Bar */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+    }
+    @media (min-width: 860px) { .mobile-nav { display: none; } }
+    .m-tab {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .m-tab.active { color: var(--accent); background: var(--surface-soft); }
+
+    /* Main Content Container */
+    main {
+      flex: 1;
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 24px clamp(16px, 4vw, 32px) 108px;
+    }
+    @media (min-width: 860px) { main { padding-bottom: 64px; } }
+
+    .view { display: none; animation: fadeIn 0.28s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glass Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      padding: clamp(20px, 3.5vw, 30px);
+    }
+
+    /* Quick Mobile Search Bar inside Today */
+    .mobile-lookup {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 1120px) { .mobile-lookup { display: none; } }
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.875rem;
+      outline: none;
+    }
+    .input::placeholder, .textarea::placeholder { color: var(--text-muted); }
+    .input:focus, .textarea:focus, .select:focus { border-color: var(--border-strong); }
+    .select option { background: #260715; color: #FFFFFF; }
+    [data-theme="ivory"] .select option { background: #FBF6F0; color: #2D161E; }
+    [data-theme="midnight"] .select option { background: #0E152E; color: #F5F7FF; }
+    .textarea { resize: vertical; min-height: 92px; line-height: 1.55; }
+
+    /* Hero Daily Verse Card */
+    .hero-verse {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 5vw, 54px) clamp(22px, 5vw, 48px);
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .hero-verse::before {
+      content: '“';
+      position: absolute;
+      top: -16px;
+      left: 18px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(6rem, 14vw, 10rem);
+      color: var(--accent);
+      opacity: 0.1;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .tr-select {
+      width: auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .verse-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.65rem, 3.8vw, 2.65rem);
+      font-weight: 500;
+      line-height: 1.38;
+      max-width: 28ch;
+      margin: 0 auto 18px;
+      color: var(--text);
+    }
+    .verse-ref {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .verse-attr {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    /* Two-column dashboard grid */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 820px) { .dash-grid { grid-template-columns: 1fr; } }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .section-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Streak */
+    .streak-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .week-dots {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .day-dot {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      gap: 2px;
+    }
+    .day-dot.done {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border-color: transparent;
+    }
+    .day-dot.today { border-color: var(--border-strong); }
+
+    /* 7-Day Plan */
+    .plan-list { display: flex; flex-direction: column; gap: 10px; }
+    .plan-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      transition: border-color 0.2s;
+    }
+    .plan-item:hover { border-color: var(--border-strong); }
+    .plan-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: transparent;
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .plan-item.done .plan-check { background: var(--accent-strong); border-color: transparent; }
+    .plan-item.done .plan-title { text-decoration: line-through; opacity: 0.68; }
+    .plan-meta { flex: 1; min-width: 0; }
+    .plan-title { font-size: 0.88rem; font-weight: 700; color: var(--text); }
+    .plan-ref { font-size: 0.75rem; color: var(--accent); margin-top: 2px; }
+
+    /* Mood Sanctuary */
+    .mood-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 22px;
+    }
+    .mood-chip {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mood-chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .mood-chip.active {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border-color: transparent;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+    }
+    .verse-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .mini-verse-card {
+      padding: 20px;
+      border-radius: 20px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mini-verse-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.28rem;
+      line-height: 1.48;
+      color: var(--text);
+    }
+    .mini-verse-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mini-verse-ref { font-size: 0.78rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Bible Reader */
+    .reader-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .reader-toolbar .select { width: auto; min-width: 112px; padding: 8px 12px; font-size: 0.82rem; font-weight: 600; }
+    .reader-body {
+      max-width: 720px;
+      margin: 0 auto;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: var(--reader-size, 1.38rem);
+      line-height: 1.78;
+      color: var(--text);
+    }
+    .reader-heading {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .reader-heading h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.8rem, 4vw, 2.5rem); color: var(--text); }
+    .reader-heading p { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.74rem; color: var(--text-muted); margin-top: 4px; }
+    .r-verse {
+      display: inline;
+      padding: 2px 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .r-verse:hover { background: var(--surface-hover); }
+    .r-verse.hl-rose { background: var(--hl-rose); }
+    .r-verse.hl-gold { background: var(--hl-gold); }
+    .r-verse.hl-pearl { background: var(--hl-pearl); }
+    .r-verse.hl-blush { background: var(--hl-blush); }
+    .r-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.65em;
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: 4px;
+      vertical-align: super;
+    }
+    .r-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-strong);
+      margin-left: 3px;
+      vertical-align: middle;
+    }
+    .reader-nav-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Verse Card Studio */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .studio-grid { grid-template-columns: 1fr; } }
+    .canvas-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      background: #14030B;
+      aspect-ratio: 4 / 5;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    #verseCanvas { width: 100%; height: 100%; display: block; }
+    .style-swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
+    .swatch {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .swatch-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.4); }
+    .swatch.active { border-color: var(--border-strong); background: var(--surface-hover); }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .toggle-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 0 18px; font-size: 0.82rem; color: var(--text-soft); }
+    .toggle-row label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+    .toggle-row input { accent-color: var(--accent-strong); }
+
+    /* Journal & Prayer Wall */
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      width: fit-content;
+    }
+    .sub-tab {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .sub-tab.active { background: var(--btn-primary-bg); color: var(--btn-primary-text); }
+    .item-list { display: flex; flex-direction: column; gap: 12px; }
+    .entry-card {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .entry-card.answered { border-color: rgba(52, 211, 153, 0.45); }
+    .entry-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .tag-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-hover);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    .tag-pill.answered-tag { background: rgba(16, 185, 129, 0.16); color: #34D399; border-color: rgba(52, 211, 153, 0.4); }
+    [data-theme="ivory"] .tag-pill.answered-tag { color: #047857; }
+    .entry-date { font-size: 0.72rem; color: var(--text-muted); }
+    .entry-text { font-size: 0.92rem; line-height: 1.58; color: var(--text); white-space: pre-wrap; }
+    .entry-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
+    /* Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(10, 2, 6, 0.76);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      width: min(620px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface-strong);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+    .modal-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.7rem; font-weight: 700; color: var(--text); }
+    .compare-item {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      margin-bottom: 10px;
+    }
+    .compare-item strong { display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
+    .compare-item p { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.24rem; line-height: 1.48; color: var(--text); }
+
+    .hl-picker { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .hl-swatch {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px 32px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    @media (max-width: 859px) { footer { padding-bottom: 92px; } }
+    footer strong { color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 100;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    @media (min-width: 860px) { .toast { bottom: 26px; } }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty-msg {
+      text-align: center;
+      padding: 36px 18px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  </style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <div class="silk-ribbon"></div>
+  <canvas id="starsCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand" id="brandBtn" title="Go to Today">
+        <div class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.3 9.2L21.5 12L14.3 14.8L12 22L9.7 14.8L2.5 12L9.7 9.2L12 2Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <span class="brand-name">KoraBible</span>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <button class="nav-tab active" data-view="today">Today</button>
+        <button class="nav-tab" data-view="heart">Heart</button>
+        <button class="nav-tab" data-view="read">Read</button>
+        <button class="nav-tab" data-view="studio">Card Studio</button>
+        <button class="nav-tab" data-view="journal">Journal</button>
+      </nav>
+
+      <div class="top-actions">
+        <form class="search-bar" id="quickSearchForm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <input id="quickSearchInput" type="search" placeholder="Find verse (e.g. Psalm 91)..." />
+        </form>
+
+        <div class="ambient-wrap">
+          <button class="btn btn-glass btn-icon" id="ambientBtn" title="Ambient sanctuary sound" aria-label="Ambient sound">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </button>
+          <div class="ambient-panel" id="ambientPanel">
+            <h4>Sanctuary Sound</h4>
+            <div class="ambient-grid">
+              <button class="ambient-opt active" data-amb="off">Off</button>
+              <button class="ambient-opt" data-amb="rain">Soft Rain</button>
+              <button class="ambient-opt" data-amb="pad">Warm Pad</button>
+            </div>
+            <label style="font-size:0.72rem; color:var(--text-muted);">Volume</label>
+            <input type="range" id="ambVol" min="0" max="100" value="35" />
+          </div>
+        </div>
+
+        <button class="btn btn-glass btn-sm" id="themeBtn" title="Switch sanctuary theme">✦ Burgundy</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- VIEW 1: TODAY -->
+      <section class="view active" id="view-today">
+        <form class="mobile-lookup" id="mobileSearchForm">
+          <input id="mobileSearchInput" class="input" type="search" placeholder="Look up any verse (e.g. Romans 8:28)..." />
+          <button class="btn btn-primary btn-sm" type="submit">Go</button>
+        </form>
+
+        <article class="card hero-verse">
+          <div class="hero-top">
+            <span class="eyebrow" id="todayDate">✦ Daily Word</span>
+            <select class="select tr-select" id="dailyTranslationSel" aria-label="Daily verse translation">
+              <option value="web">WEB</option>
+              <option value="kjv">KJV</option>
+              <option value="asv">ASV</option>
+              <option value="bbe">BBE</option>
+            </select>
+          </div>
+
+          <p class="verse-quote" id="dailyText">Preparing today’s Scripture…</p>
+          <div class="verse-ref" id="dailyRef">—</div>
+          <div class="verse-attr" id="dailyAttr">Public-domain Scripture via bible-api.com</div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="dailySaveBtn">♡ Save Verse</button>
+            <button class="btn btn-glass" id="dailyCardBtn">Make Card</button>
+            <button class="btn btn-glass" id="dailyCompareBtn">Compare</button>
+            <button class="btn btn-glass" id="dailySpeakBtn">Listen</button>
+            <button class="btn btn-glass" id="dailyCopyBtn">Copy</button>
+            <button class="btn btn-glass" id="dailyRandomBtn">↻ Random</button>
+          </div>
+        </article>
+
+        <div class="dash-grid">
+          <!-- Quiet Reflection -->
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Daily Reflection</h2>
+                <p class="section-sub" id="dailyPromptText">What word or phrase lingers with you today?</p>
+              </div>
+            </div>
+            <div class="field">
+              <textarea id="dailyReflectInput" class="textarea" placeholder="Write honestly—your reflection stays private on this device…"></textarea>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <span style="font-size:0.74rem; color:var(--text-muted);" id="dailyReflectStatus">Saved privately in your Journal</span>
+              <button class="btn btn-primary btn-sm" id="dailyReflectSaveBtn">Save Reflection</button>
+            </div>
+          </div>
+
+          <!-- Real Reading Streak -->
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Quiet Streak</h2>
+                <p class="section-sub">Your real daily check-ins on this device</p>
+              </div>
+              <div class="streak-num" id="streakCount">0</div>
+            </div>
+            <div class="week-dots" id="weekDots"></div>
+            <button class="btn btn-primary" style="width:100%;" id="streakBtn">✦ Check In Today</button>
+          </div>
+        </div>
+
+        <!-- 7-Day Fresh Start Plan -->
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Stepping Into 2027 — 7-Day Reset</h2>
+              <p class="section-sub">Tap any day to open the full passage in your Bible Reader</p>
+            </div>
+            <span class="tag-pill" id="planProgress">0 / 7 complete</span>
+          </div>
+          <div class="plan-list" id="planList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: HEART / MOOD SANCTUARY -->
+      <section class="view" id="view-heart">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">How Is Your Heart Today?</h2>
+              <p class="section-sub">Choose what you’re carrying right now for Scripture written for that exact season.</p>
+            </div>
+          </div>
+          <div class="mood-chips" id="moodChips"></div>
+          <p id="moodIntro" style="font-size:0.86rem; color:var(--text-soft); margin-bottom:18px;"></p>
+          <div class="verse-grid" id="moodResults"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: FULL 66-BOOK BIBLE READER -->
+      <section class="view" id="view-read">
+        <div class="card">
+          <div class="reader-toolbar">
+            <select class="select" id="readerBook" aria-label="Book"></select>
+            <select class="select" id="readerChapter" aria-label="Chapter" style="min-width:96px;"></select>
+            <select class="select" id="readerTranslation" aria-label="Translation" style="min-width:108px;">
+              <option value="BSB">BSB</option>
+              <option value="web">WEB</option>
+              <option value="kjv">KJV</option>
+              <option value="asv">ASV</option>
+              <option value="bbe">BBE</option>
+            </select>
+            <button class="btn btn-glass btn-sm" id="readerFontDown" title="Smaller text">A−</button>
+            <button class="btn btn-glass btn-sm" id="readerFontUp" title="Larger text">A+</button>
+            <button class="btn btn-glass btn-sm" id="readerSpeakBtn">Listen</button>
+          </div>
+
+          <div class="reader-heading">
+            <h2 id="readerHeading">John 1</h2>
+            <p id="readerAttribution">Tap any verse to highlight, bookmark, compare, add a note, or design a card.</p>
+          </div>
+
+          <div class="reader-body" id="readerVerses">
+            <div class="empty-msg">Loading chapter…</div>
+          </div>
+
+          <div class="reader-nav-foot">
+            <button class="btn btn-glass btn-sm" id="readerPrev">← Previous</button>
+            <button class="btn btn-glass btn-sm" id="readerNext">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: VERSE CARD STUDIO -->
+      <section class="view" id="view-studio">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Verse Card Studio</h2>
+              <p class="section-sub">Export crisp 1080 × 1350 images ready for Instagram, WhatsApp Status, or your lock screen.</p>
+            </div>
+          </div>
+
+          <div class="studio-grid">
+            <div>
+              <div class="canvas-frame">
+                <canvas id="verseCanvas" width="1080" height="1350"></canvas>
+              </div>
+            </div>
+
+            <div>
+              <div class="field">
+                <label for="studioRefInput">Verse Reference (fetch live or type custom)</label>
+                <div style="display:flex; gap:8px;">
+                  <input id="studioRefInput" class="input" placeholder="e.g., Psalm 23:1-3" />
+                  <button class="btn btn-glass btn-sm" id="studioFetchBtn">Fetch</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="studioTextInput">Scripture Text</label>
+                <textarea id="studioTextInput" class="textarea" rows="5" placeholder="Your verse text appears here…"></textarea>
+              </div>
+              <div class="field">
+                <label for="studioSubInput">Translation Label</label>
+                <input id="studioSubInput" class="input" placeholder="e.g., WEB" />
+              </div>
+
+              <div class="field">
+                <label>Card Palette</label>
+                <div class="style-swatches" id="studioStyleBtns">
+                  <button class="swatch active" data-style="burgundy">
+                    <span class="swatch-dot" style="background:linear-gradient(135deg,#56102F,#19040D);"></span> Starlight Burgundy
+                  </button>
+                  <button class="swatch" data-style="petal">
+                    <span class="swatch-dot" style="background:linear-gradient(135deg,#9D174D,#F9A8D4);"></span> Silk Rose
+                  </button>
+                  <button class="swatch" data-style="ivory">
+                    <span class="swatch-dot" style="background:linear-gradient(135deg,#FFFDF9,#E9D7C3);"></span> Candlelit Ivory
+                  </button>
+                  <button class="swatch" data-style="midnight">
+                    <span class="swatch-dot" style="background:linear-gradient(135deg,#1E1B4B,#090D1F);"></span> Midnight Velvet
+                  </button>
+                </div>
+              </div>
+
+              <div class="toggle-row">
+                <label><input type="checkbox" id="studioStarsToggle" checked /> Diamond Stars</label>
+                <label><input type="checkbox" id="studioItalicToggle" checked /> Italic Serif</label>
+                <label><input type="checkbox" id="studioBrandToggle" checked /> KoraBible Stamp</label>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-primary" id="studioDownloadBtn">↓ Download PNG</button>
+                <button class="btn btn-glass" id="studioCopyTextBtn">Copy Text</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: JOURNAL, PRAYERS & SAVED VAULT -->
+      <section class="view" id="view-journal">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Private Sanctuary Journal</h2>
+              <p class="section-sub">Everything is saved locally on your device. Export a backup anytime.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-glass btn-sm" id="exportBackupBtn">Export Backup</button>
+              <label class="btn btn-glass btn-sm" style="cursor:pointer;">
+                Import Backup
+                <input type="file" id="importBackupInput" accept="application/json" class="sr-only" />
+              </label>
+            </div>
+          </div>
+
+          <div class="sub-tabs" id="journalTabs">
+            <button class="sub-tab active" data-jtab="prayers">Prayers</button>
+            <button class="sub-tab" data-jtab="vault">Saved Verses</button>
+            <button class="sub-tab" data-jtab="notes">Study Notes</button>
+            <button class="sub-tab" data-jtab="reflections">Reflections</button>
+          </div>
+
+          <!-- Prayers Pane -->
+          <div id="jpane-prayers">
+            <form id="prayerForm" style="margin-bottom:20px;">
+              <div class="field">
+                <textarea id="prayerInput" class="textarea" placeholder="Write a prayer, surrender a worry, or record gratitude…"></textarea>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+                <select id="prayerTag" class="select" style="width:auto;">
+                  <option value="Guidance">Guidance</option>
+                  <option value="Peace">Peace</option>
+                  <option value="Gratitude">Gratitude</option>
+                  <option value="Family">Family &amp; Friends</option>
+                  <option value="Healing">Healing</option>
+                  <option value="2027">Dreams &amp; 2027</option>
+                </select>
+                <button class="btn btn-primary btn-sm" type="submit">Add Prayer</button>
+              </div>
+            </form>
+            <div class="item-list" id="prayerList"></div>
+          </div>
+
+          <div id="jpane-vault" style="display:none;"><div class="item-list" id="vaultList"></div></div>
+          <div id="jpane-notes" style="display:none;"><div class="item-list" id="notesList"></div></div>
+          <div id="jpane-reflections" style="display:none;"><div class="item-list" id="reflectionsList"></div></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <strong>KoraBible</strong> — Live Scripture via <strong>bible-api.com</strong> &amp; <strong>Free Use Bible API (bible.helloao.org)</strong>. All prayers &amp; notes stay private on your device.
+    </footer>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="m-tab active" data-view="today">✦<span>Today</span></button>
+    <button class="m-tab" data-view="heart">♡<span>Heart</span></button>
+    <button class="m-tab" data-view="read">📖<span>Read</span></button>
+    <button class="m-tab" data-view="studio">◇<span>Card</span></button>
+    <button class="m-tab" data-view="journal">✎<span>Journal</span></button>
+  </nav>
+
+  <!-- Compare Translations Modal -->
+  <div class="overlay" id="compareOverlay" role="dialog" aria-modal="true" aria-label="Compare translations">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="compareTitle">Compare Translations</h3>
+          <p class="section-sub">Public-domain English translations side by side</p>
+        </div>
+        <button class="btn btn-glass btn-icon" id="closeCompareBtn">✕</button>
+      </div>
+      <div id="compareBody"></div>
+    </div>
+  </div>
+
+  <!-- Reader Verse Action Modal -->
+  <div class="overlay" id="verseActionOverlay" role="dialog" aria-modal="true" aria-label="Verse actions">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="vaRef">Verse</h3>
+          <p class="section-sub" id="vaSub">Translation</p>
+        </div>
+        <button class="btn btn-glass btn-icon" id="closeVaBtn">✕</button>
+      </div>
+      <p class="serif" id="vaText" style="font-size:1.35rem; line-height:1.5; margin-bottom:14px;"></p>
+
+      <div style="font-size:0.74rem; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em;">Highlight</div>
+      <div class="hl-picker" id="vaHighlights">
+        <button class="hl-swatch" data-hl="rose" style="background:var(--hl-rose);">Rose</button>
+        <button class="hl-swatch" data-hl="gold" style="background:var(--hl-gold);">Gold</button>
+        <button class="hl-swatch" data-hl="blush" style="background:var(--hl-blush);">Blush</button>
+        <button class="hl-swatch" data-hl="pearl" style="background:var(--hl-pearl);">Pearl</button>
+        <button class="hl-swatch" data-hl="">Clear</button>
+      </div>
+
+      <div class="field" style="margin-top:12px;">
+        <label for="vaNoteInput">Study Note</label>
+        <textarea id="vaNoteInput" class="textarea" rows="3" placeholder="Save a thought or prayer on this verse…"></textarea>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" id="vaSaveNoteBtn">Save Note</button>
+        <button class="btn btn-glass btn-sm" id="vaSaveVaultBtn">♡ Save Verse</button>
+        <button class="btn btn-glass btn-sm" id="vaCardBtn">Make Card</button>
+        <button class="btn btn-glass btn-sm" id="vaCompareBtn">Compare</button>
+        <button class="btn btn-glass btn-sm" id="vaSpeakBtn">Listen</button>
+        <button class="btn btn-glass btn-sm" id="vaCopyBtn">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =================================================================
+       STATIC DATA: 66 Books, Daily Verses, Moods, 7-Day 2027 Plan
+    ================================================================= */
+    const BOOKS = [
+      ['GEN','Genesis',50,'OT'],['EXO','Exodus',40,'OT'],['LEV','Leviticus',27,'OT'],['NUM','Numbers',36,'OT'],
+      ['DEU','Deuteronomy',34,'OT'],['JOS','Joshua',24,'OT'],['JDG','Judges',21,'OT'],['RUT','Ruth',4,'OT'],
+      ['1SA','1 Samuel',31,'OT'],['2SA','2 Samuel',24,'OT'],['1KI','1 Kings',22,'OT'],['2KI','2 Kings',25,'OT'],
+      ['1CH','1 Chronicles',29,'OT'],['2CH','2 Chronicles',36,'OT'],['EZR','Ezra',10,'OT'],['NEH','Nehemiah',13,'OT'],
+      ['EST','Esther',10,'OT'],['JOB','Job',42,'OT'],['PSA','Psalms',150,'OT'],['PRO','Proverbs',31,'OT'],
+      ['ECC','Ecclesiastes',12,'OT'],['SNG','Song of Solomon',8,'OT'],['ISA','Isaiah',66,'OT'],['JER','Jeremiah',52,'OT'],
+      ['LAM','Lamentations',5,'OT'],['EZK','Ezekiel',48,'OT'],['DAN','Daniel',12,'OT'],['HOS','Hosea',14,'OT'],
+      ['JOL','Joel',3,'OT'],['AMO','Amos',9,'OT'],['OBA','Obadiah',1,'OT'],['JON','Jonah',4,'OT'],
+      ['MIC','Micah',7,'OT'],['NAM','Nahum',3,'OT'],['HAB','Habakkuk',3,'OT'],['ZEP','Zephaniah',3,'OT'],
+      ['HAG','Haggai',2,'OT'],['ZEC','Zechariah',14,'OT'],['MAL','Malachi',4,'OT'],
+      ['MAT','Matthew',28,'NT'],['MRK','Mark',16,'NT'],['LUK','Luke',24,'NT'],['JHN','John',21,'NT'],
+      ['ACT','Acts',28,'NT'],['ROM','Romans',16,'NT'],['1CO','1 Corinthians',16,'NT'],['2CO','2 Corinthians',13,'NT'],
+      ['GAL','Galatians',6,'NT'],['EPH','Ephesians',6,'NT'],['PHP','Philippians',4,'NT'],['COL','Colossians',4,'NT'],
+      ['1TH','1 Thessalonians',5,'NT'],['2TH','2 Thessalonians',3,'NT'],['1TI','1 Timothy',6,'NT'],['2TI','2 Timothy',4,'NT'],
+      ['TIT','Titus',3,'NT'],['PHM','Philemon',1,'NT'],['HEB','Hebrews',13,'NT'],['JAS','James',5,'NT'],
+      ['1PE','1 Peter',5,'NT'],['2PE','2 Peter',3,'NT'],['1JN','1 John',5,'NT'],['2JN','2 John',1,'NT'],
+      ['3JN','3 John',1,'NT'],['JUD','Jude',1,'NT'],['REV','Revelation',22,'NT']
+    ];
+
+    const DAILY_REFS = [
+      'Lamentations 3:22-23', 'Isaiah 43:18-19', 'Jeremiah 29:11', 'Proverbs 3:5-6',
+      'Philippians 4:6-7', 'Matthew 11:28', 'Psalm 23:1-3', 'Romans 8:28',
+      'Isaiah 41:10', 'John 14:27', 'Psalm 46:1', 'Joshua 1:9',
+      'Isaiah 40:31', 'Psalm 34:18', '2 Corinthians 5:17', 'Psalm 121:1-2',
+      'Micah 6:8', 'Galatians 6:9', 'Psalm 91:1-2', 'Matthew 6:34',
+      'Proverbs 16:3', 'Romans 12:12', 'Psalm 27:1', '1 Peter 5:7',
+      'Zephaniah 3:17', 'Hebrews 11:1', 'Psalm 119:105', 'Colossians 3:23',
+      'Ephesians 3:20', 'John 16:33', 'Psalm 16:11', 'Ecclesiastes 3:11',
+      'Habakkuk 3:17-19', 'Romans 15:13', 'Psalm 37:4', 'Isaiah 26:3',
+      '2 Timothy 1:7', 'Psalm 139:14', 'James 1:5', 'Matthew 5:14-16',
+      'Psalm 30:5', 'John 15:5', '1 Corinthians 13:4-7', 'Psalm 42:11',
+      'Deuteronomy 31:6', 'Psalm 103:2-4', 'Isaiah 55:8-9', 'John 3:16',
+      'Romans 8:38-39', 'Philippians 1:6'
+    ];
+
+    const PROMPTS = [
+      'What single word or phrase steadies your mind in this verse?',
+      'If you truly lived like this verse were true today, what would feel lighter?',
+      'Write one honest sentence to God about what you’re carrying right now.',
+      'Who comes to mind that might need this exact encouragement?',
+      'What can you thank God for from this past week—even something small?'
+    ];
+
+    const MOODS = [
+      { id: 'anxious', label: 'Anxious', intro: 'Slow down. Breathe. You do not have to solve tomorrow tonight.', refs: ['Philippians 4:6-7', '1 Peter 5:7', 'Matthew 6:34', 'Isaiah 26:3'] },
+      { id: 'exhausted', label: 'Exhausted', intro: 'Rest is not failure—it is an invitation to be renewed.', refs: ['Matthew 11:28-30', 'Psalm 23:1-3', 'Isaiah 40:31', 'Psalm 127:2'] },
+      { id: 'starting', label: 'Starting Over', intro: 'Late timelines and unfinished chapters are not the end of your story.', refs: ['Isaiah 43:18-19', 'Lamentations 3:22-23', '2 Corinthians 5:17', 'Philippians 1:6'] },
+      { id: 'heartbroken', label: 'Heartbroken', intro: 'Grief is held closely, not rushed past.', refs: ['Psalm 34:18', 'Psalm 147:3', 'John 16:33', 'Psalm 30:5'] },
+      { id: 'lost', label: 'Seeking Direction', intro: 'Wisdom rarely shows the whole staircase—just the next honest step.', refs: ['Proverbs 3:5-6', 'James 1:5', 'Psalm 119:105', 'Isaiah 30:21'] },
+      { id: 'strength', label: 'Need Strength', intro: 'Courage can be quiet and steady.', refs: ['Isaiah 41:10', 'Joshua 1:9', '2 Timothy 1:7', 'Psalm 46:1'] },
+      { id: 'lonely', label: 'Lonely', intro: 'Even in silent rooms, you are seen and accompanied.', refs: ['Deuteronomy 31:6', 'Psalm 139:1-3', 'Isaiah 43:2', 'Zephaniah 3:17'] },
+      { id: 'grateful', label: 'Grateful', intro: 'Name the good things before they rush by.', refs: ['Psalm 107:1', '1 Thessalonians 5:16-18', 'James 1:17', 'Psalm 16:11'] },
+      { id: 'hope', label: 'Hopeful', intro: 'Hold onto quiet confidence for what lies ahead.', refs: ['Romans 15:13', 'Jeremiah 29:11', 'Ephesians 3:20', 'Galatians 6:9'] }
+    ];
+
+    const RESET_PLAN = [
+      { day: 1, title: 'Release the Pressure of Timing', book: 'ECC', ch: 3, ref: 'Ecclesiastes 3' },
+      { day: 2, title: 'New Mercies Every Morning', book: 'LAM', ch: 3, ref: 'Lamentations 3' },
+      { day: 3, title: 'Making a Way in the Wilderness', book: 'ISA', ch: 43, ref: 'Isaiah 43' },
+      { day: 4, title: 'Rest for the Tired Mind', book: 'MAT', ch: 11, ref: 'Matthew 11' },
+      { day: 5, title: 'Unshakeable Peace', book: 'PHP', ch: 4, ref: 'Philippians 4' },
+      { day: 6, title: 'Guided Step by Step', book: 'PSA', ch: 23, ref: 'Psalm 23' },
+      { day: 7, title: 'Stepping Forward in Hope', book: 'ROM', ch: 8, ref: 'Romans 8' }
+    ];
+
+    const THEME_ORDER = [
+      { id: 'burgundy', label: '✦ Burgundy', meta: '#19050E' },
+      { id: 'ivory', label: '☀ Ivory', meta: '#FBF6F0' },
+      { id: 'midnight', label: '☾ Midnight', meta: '#070B18' }
+    ];
+
+    /* =================================================================
+       STATE & STORAGE
+    ================================================================= */
+    const STORE = {
+      theme: 'kb_theme_v1',
+      tr: 'kb_tr_v1',
+      readerTr: 'kb_reader_tr_v1',
+      readerPos: 'kb_reader_pos_v1',
+      readerSize: 'kb_reader_size_v1',
+      cache: 'kb_verse_cache_v1',
+      chCache: 'kb_ch_cache_v1',
+      vault: 'kb_vault_v1',
+      highlights: 'kb_hl_v1',
+      notes: 'kb_notes_v1',
+      prayers: 'kb_prayers_v1',
+      reflections: 'kb_reflections_v1',
+      checkins: 'kb_checkins_v1',
+      planDone: 'kb_plan_done_v1'
+    };
+
+    const loadJSON = (k, fb) => {
+      try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; }
+    };
+    const saveJSON = (k, v) => {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+    };
+
+    const state = {
+      theme: loadJSON(STORE.theme, 'burgundy'),
+      tr: loadJSON(STORE.tr, 'web'),
+      readerTr: loadJSON(STORE.readerTr, 'BSB'),
+      readerPos: loadJSON(STORE.readerPos, { book: 'JHN', chapter: 1 }),
+      readerSize: loadJSON(STORE.readerSize, 1.38),
+      verseCache: loadJSON(STORE.cache, {}),
+      chCache: loadJSON(STORE.chCache, {}),
+      vault: loadJSON(STORE.vault, []),
+      highlights: loadJSON(STORE.highlights, {}),
+      notes: loadJSON(STORE.notes, {}),
+      prayers: loadJSON(STORE.prayers, []),
+      reflections: loadJSON(STORE.reflections, []),
+      checkins: loadJSON(STORE.checkins, []),
+      planDone: loadJSON(STORE.planDone, []),
+      dailyVerse: null,
+      activeMood: 'starting',
+      studioStyle: 'burgundy',
+      activeVa: null,
+      readerVerses: [],
+      speaking: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    })[c]);
+
+    const todayKey = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function cleanText(t = '') {
+      return String(t).replace(/\s+/g, ' ').trim();
+    }
+
+    function boundedCacheSave(storeKey, obj, maxKeys = 60) {
+      const keys = Object.keys(obj);
+      if (keys.length > maxKeys) {
+        keys.slice(0, keys.length - maxKeys).forEach((k) => delete obj[k]);
+      }
+      saveJSON(storeKey, obj);
+    }
+
+    /* =================================================================
+       THEME & STARFIELD
+    ================================================================= */
+    function applyTheme(id) {
+      const t = THEME_ORDER.find((x) => x.id === id) || THEME_ORDER[0];
+      state.theme = t.id;
+      document.documentElement.setAttribute('data-theme', t.id);
+      $('metaThemeColor').setAttribute('content', t.meta);
+      $('themeBtn').textContent = t.label;
+      saveJSON(STORE.theme, t.id);
+    }
+    $('themeBtn').onclick = () => {
+      const idx = THEME_ORDER.findIndex((x) => x.id === state.theme);
+      applyTheme(THEME_ORDER[(idx + 1) % THEME_ORDER.length].id);
+    };
+
+    (function initStars() {
+      const canvas = $('starsCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w = 0, h = 0, stars = [], raf = null;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.min(120, Math.max(48, Math.floor((w * h) / 15000)));
+        stars = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: (i % 5 === 0) ? (3 + Math.random() * 4) : (0.7 + Math.random() * 1.4),
+          diamond: i % 5 === 0,
+          pink: Math.random() > 0.55,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.7 + Math.random() * 1.7,
+          drift: 0.04 + Math.random() * 0.1
+        }));
+      }
+
+      function drawDiamond(x, y, r, color, a) {
+        ctx.save();
+        ctx.translate(x, y);
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 2.2);
+        g.addColorStop(0, `rgba(${color},${a})`);
+        g.addColorStop(0.45, `rgba(${color},${a * 0.25})`);
+        g.addColorStop(1, `rgba(${color},0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(0, 0, r * 2.2, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = `rgba(${color},${Math.min(1, a * 1.3)})`;
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.quadraticCurveTo(0.16 * r, -0.16 * r, r, 0);
+        ctx.quadraticCurveTo(0.16 * r, 0.16 * r, 0, r);
+        ctx.quadraticCurveTo(-0.16 * r, 0.16 * r, -r, 0);
+        ctx.quadraticCurveTo(-0.16 * r, -0.16 * r, 0, -r);
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+
+      function tick(t) {
+        ctx.clearRect(0, 0, w, h);
+        const sec = t * 0.001;
+        for (const s of stars) {
+          const tw = reduceMotion ? 1 : (0.5 + 0.5 * Math.sin(sec * s.speed + s.phase));
+          const a = (s.diamond ? 0.35 : 0.24) + tw * 0.52;
+          const col = s.pink ? '252,204,226' : '255,252,254';
+          if (!reduceMotion) {
+            s.y -= s.drift;
+            if (s.y < -12) { s.y = h + 12; s.x = Math.random() * w; }
+          }
+          if (s.diamond) drawDiamond(s.x, s.y, s.r * (0.85 + tw * 0.25), col, a);
+          else {
+            ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${col},${a})`; ctx.fill();
+          }
+        }
+        if (!reduceMotion) raf = requestAnimationFrame(tick);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) { cancelAnimationFrame(raf); raf = null; }
+        else if (!reduceMotion && !raf) raf = requestAnimationFrame(tick);
+      });
+      raf = requestAnimationFrame(tick);
+    })();
+
+    /* =================================================================
+       NAVIGATION
+    ================================================================= */
+    function switchView(name) {
+      document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${name}`));
+      document.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === name));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (name === 'read' && !state.readerVerses.length) loadReaderChapter();
+      if (name === 'heart' && !$('moodResults').dataset.loaded) loadMood(state.activeMood);
+      if (name === 'studio') drawVerseCard();
+      if (name === 'journal') renderJournalAll();
+    }
+    document.querySelectorAll('[data-view]').forEach((btn) => {
+      btn.onclick = () => switchView(btn.dataset.view);
+    });
+    $('brandBtn').onclick = () => switchView('today');
+
+    /* =================================================================
+       LIVE SCRIPTURE API HELPERS (bible-api.com & bible.helloao.org)
+    ================================================================= */
+    async function fetchVerseRef(ref, tr = 'web') {
+      const key = `${tr}::${ref.toLowerCase().trim()}`;
+      if (state.verseCache[key]) return state.verseCache[key];
+
+      const url = `https://bible-api.com/${encodeURIComponent(ref.trim())}?translation=${encodeURIComponent(tr)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data.text) throw new Error('Not found');
+
+      const out = {
+        ref: data.reference || ref,
+        text: cleanText(data.text),
+        tr: (data.translation_id || tr).toUpperCase(),
+        trName: data.translation_name || tr.toUpperCase()
+      };
+      state.verseCache[key] = out;
+      boundedCacheSave(STORE.cache, state.verseCache, 90);
+      return out;
+    }
+
+    async function fetchRandomVerse(tr = 'web') {
+      const url = `https://bible-api.com/data/${encodeURIComponent(tr)}/random`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const rv = data.random_verse;
+      if (!rv) throw new Error('Empty random response');
+      return {
+        ref: `${rv.book} ${rv.chapter}:${rv.verse}`,
+        text: cleanText(rv.text),
+        tr: (data.translation?.identifier || tr).toUpperCase(),
+        trName: data.translation?.name || tr.toUpperCase()
+      };
+    }
+
+    async function fetchChapter(bookId, chapter, tr = 'BSB') {
+      const key = `${tr}::${bookId}::${chapter}`;
+      if (state.chCache[key]) return state.chCache[key];
+
+      const meta = BOOKS.find((b) => b[0] === bookId) || ['JHN', 'John', 21, 'NT'];
+      let out = null;
+
+      if (tr === 'BSB') {
+        const res = await fetch(`https://bible.helloao.org/api/BSB/${bookId}/${chapter}.simple.json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const items = (data.chapter?.content || [])
+          .filter((x) => x.type === 'verse')
+          .map((x) => ({ verse: x.number, text: cleanText(x.text) }));
+        out = { bookId, bookName: meta[1], chapter, tr: 'BSB', trName: 'Berean Standard Bible (bible.helloao.org)', verses: items };
+      } else {
+        const ref = `${meta[1]} ${chapter}`;
+        const url = `https://bible-api.com/${encodeURIComponent(ref)}?translation=${encodeURIComponent(tr)}&single_chapter_book_matching=indifferent`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const items = (data.verses || []).map((v) => ({ verse: v.verse, text: cleanText(v.text) }));
+        out = { bookId, bookName: meta[1], chapter, tr: tr.toUpperCase(), trName: `${data.translation_name || tr.toUpperCase()} (bible-api.com)`, verses: items };
+      }
+
+      state.chCache[key] = out;
+      boundedCacheSave(STORE.chCache, state.chCache, 12);
+      return out;
+    }
+
+    /* =================================================================
+       TODAY: DAILY VERSE, REFLECTION, STREAK & 7-DAY PLAN
+    ================================================================= */
+    function getDailyIndex() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((now - start) / 86400000);
+      return (dayOfYear + 2) % DAILY_REFS.length;
+    }
+
+    function updateSaveBtnUI(btn, ref) {
+      const saved = state.vault.some((v) => v.ref.toLowerCase() === ref.toLowerCase());
+      btn.textContent = saved ? '♥ Saved' : '♡ Save Verse';
+    }
+
+    function renderDailyVerse(v) {
+      state.dailyVerse = v;
+      $('dailyText').textContent = v.text;
+      $('dailyRef').textContent = `${v.ref} · ${v.tr}`;
+      $('dailyAttr').textContent = `${v.trName} · via bible-api.com`;
+      updateSaveBtnUI($('dailySaveBtn'), v.ref);
+    }
+
+    async function loadDailyVerse(customRef = null) {
+      const d = new Date();
+      $('todayDate').textContent = `✦ ${d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}`;
+      const ref = customRef || DAILY_REFS[getDailyIndex()];
+      $('dailyTranslationSel').value = state.tr;
+      $('dailyPromptText').textContent = PROMPTS[getDailyIndex() % PROMPTS.length];
+
+      try {
+        const v = await fetchVerseRef(ref, state.tr);
+        renderDailyVerse(v);
+      } catch {
+        $('dailyText').textContent = 'Could not reach the Bible API right now. Check your connection and tap Random or retry.';
+        $('dailyRef').textContent = ref;
+      }
+    }
+
+    $('dailyTranslationSel').onchange = () => {
+      state.tr = $('dailyTranslationSel').value;
+      saveJSON(STORE.tr, state.tr);
+      loadDailyVerse(state.dailyVerse?.ref || null);
+    };
+    $('dailySaveBtn').onclick = () => {
+      if (!state.dailyVerse) return;
+      toggleVault(state.dailyVerse);
+      updateSaveBtnUI($('dailySaveBtn'), state.dailyVerse.ref);
+    };
+    $('dailyCardBtn').onclick = () => { if (state.dailyVerse) openInStudio(state.dailyVerse); };
+    $('dailyCompareBtn').onclick = () => { if (state.dailyVerse) openCompare(state.dailyVerse.ref); };
+    $('dailySpeakBtn').onclick = () => {
+      if (!state.dailyVerse) return;
+      speakText(`${state.dailyVerse.ref}. ${state.dailyVerse.text}`);
+    };
+    $('dailyCopyBtn').onclick = () => {
+      if (!state.dailyVerse) return;
+      copyStr(`“${state.dailyVerse.text}” — ${state.dailyVerse.ref} (${state.dailyVerse.tr})`);
+    };
+    $('dailyRandomBtn').onclick = async () => {
+      try {
+        $('dailyText').textContent = 'Drawing a verse…';
+        const v = await fetchRandomVerse(state.tr);
+        renderDailyVerse(v);
+        toast('New random verse ✦');
+      } catch {
+        toast('Could not load random verse right now');
+        loadDailyVerse();
+      }
+    };
+
+    // Quick Search (Both Desktop & Mobile)
+    async function handleQuickLookup(raw) {
+      const q = raw.trim();
+      if (!q) return;
+      try {
+        const v = await fetchVerseRef(q, state.tr);
+        switchView('today');
+        renderDailyVerse(v);
+        toast(`Loaded ${v.ref}`);
+      } catch {
+        toast('Reference not found — try e.g. Psalm 91 or John 3:16');
+      }
+    }
+    $('quickSearchForm').onsubmit = (e) => { e.preventDefault(); handleQuickLookup($('quickSearchInput').value); };
+    $('mobileSearchForm').onsubmit = (e) => { e.preventDefault(); handleQuickLookup($('mobileSearchInput').value); };
+
+    // Daily Reflection
+    function loadTodayReflection() {
+      const existing = state.reflections.find((r) => r.date === todayKey());
+      if (existing) {
+        $('dailyReflectInput').value = existing.text;
+        $('dailyReflectStatus').textContent = `Updated today · ${existing.ref || 'Daily Word'}`;
+      }
+    }
+    $('dailyReflectSaveBtn').onclick = () => {
+      const text = $('dailyReflectInput').value.trim();
+      if (!text) { toast('Write a sentence first'); return; }
+      const date = todayKey();
+      const idx = state.reflections.findIndex((r) => r.date === date);
+      const entry = { date, ref: state.dailyVerse?.ref || '', text, savedAt: new Date().toISOString() };
+      if (idx >= 0) state.reflections[idx] = entry;
+      else state.reflections.unshift(entry);
+      saveJSON(STORE.reflections, state.reflections);
+      $('dailyReflectStatus').textContent = 'Saved privately just now ✦';
+      toast('Reflection saved');
+    };
+
+    // Real Streak
+    function calcStreak() {
+      const set = new Set(state.checkins);
+      let count = 0;
+      const d = new Date();
+      if (!set.has(todayKey())) d.setDate(d.getDate() - 1);
+      while (true) {
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        if (set.has(key)) { count++; d.setDate(d.getDate() - 1); }
+        else break;
+      }
+      return count;
+    }
+
+    function renderStreak() {
+      const count = calcStreak();
+      $('streakCount').textContent = count;
+      const checkedToday = state.checkins.includes(todayKey());
+      $('streakBtn').textContent = checkedToday ? '✓ Checked In Today' : '✦ Check In Today';
+
+      const labels = ['S','M','T','W','T','F','S'];
+      const html = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const done = state.checkins.includes(key);
+        const isToday = i === 0;
+        html.push(`<div class="day-dot ${done ? 'done' : ''} ${isToday ? 'today' : ''}"><span>${labels[d.getDay()]}</span><span>${done ? '✦' : d.getDate()}</span></div>`);
+      }
+      $('weekDots').innerHTML = html.join('');
+    }
+    $('streakBtn').onclick = () => {
+      const key = todayKey();
+      if (!state.checkins.includes(key)) {
+        state.checkins.push(key);
+        saveJSON(STORE.checkins, state.checkins);
+        toast('Checked in for today ✦');
+      } else {
+        toast('Already checked in today');
+      }
+      renderStreak();
+    };
+
+    // 7-Day Reset Plan
+    function renderPlan() {
+      $('planProgress').textContent = `${state.planDone.length} / ${RESET_PLAN.length} complete`;
+      $('planList').innerHTML = RESET_PLAN.map((p) => {
+        const done = state.planDone.includes(p.day);
+        return `
+          <div class="plan-item ${done ? 'done' : ''}">
+            <button class="plan-check" data-plan-toggle="${p.day}" aria-label="Mark Day ${p.day} done">${done ? '✓' : ''}</button>
+            <div class="plan-meta">
+              <div class="plan-title">Day ${p.day}: ${esc(p.title)}</div>
+              <div class="plan-ref">${esc(p.ref)}</div>
+            </div>
+            <button class="btn btn-glass btn-sm" data-plan-read="${p.book}:${p.ch}">Read</button>
+          </div>
+        `;
+      }).join('');
+
+      $('planList').querySelectorAll('[data-plan-toggle]').forEach((b) => {
+        b.onclick = () => {
+          const day = Number(b.dataset.planToggle);
+          const idx = state.planDone.indexOf(day);
+          if (idx >= 0) state.planDone.splice(idx, 1);
+          else state.planDone.push(day);
+          saveJSON(STORE.planDone, state.planDone);
+          renderPlan();
+        };
+      });
+      $('planList').querySelectorAll('[data-plan-read]').forEach((b) => {
+        b.onclick = () => {
+          const [book, ch] = b.dataset.planRead.split(':');
+          state.readerPos = { book, chapter: Number(ch) };
+          saveJSON(STORE.readerPos, state.readerPos);
+          syncReaderSelectors();
+          switchView('read');
+          loadReaderChapter();
+        };
+      });
+    }
+
+    /* =================================================================
+       MOOD & SEASON SANCTUARY
+    ================================================================= */
+    function renderMoodChips() {
+      $('moodChips').innerHTML = MOODS.map((m) =>
+        `<button class="mood-chip ${m.id === state.activeMood ? 'active' : ''}" data-mood="${m.id}">${esc(m.label)}</button>`
+      ).join('');
+      $('moodChips').querySelectorAll('.mood-chip').forEach((b) => {
+        b.onclick = () => loadMood(b.dataset.mood);
+      });
+    }
+
+    async function loadMood(moodId) {
+      state.activeMood = moodId;
+      renderMoodChips();
+      const mood = MOODS.find((m) => m.id === moodId) || MOODS[0];
+      $('moodIntro').textContent = mood.intro;
+      $('moodResults').innerHTML = `<div class="empty-msg">Gathering passages for “${esc(mood.label)}”…</div>`;
+      $('moodResults').dataset.loaded = '1';
+
+      const cards = [];
+      for (const ref of mood.refs) {
+        try {
+          const v = await fetchVerseRef(ref, state.tr);
+          cards.push(v);
+        } catch {}
+      }
+
+      if (!cards.length) {
+        $('moodResults').innerHTML = `<div class="empty-msg">Could not load passages right now. Please check your connection and tap again.</div>`;
+        return;
+      }
+
+      $('moodResults').innerHTML = cards.map((v, i) => `
+        <article class="mini-verse-card">
+          <p class="mini-verse-text">“${esc(v.text)}”</p>
+          <div class="mini-verse-foot">
+            <span class="mini-verse-ref">${esc(v.ref)} · ${esc(v.tr)}</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-glass btn-sm" data-m-save="${i}">Save</button>
+              <button class="btn btn-glass btn-sm" data-m-card="${i}">Card</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      $('moodResults').querySelectorAll('[data-m-save]').forEach((b) => {
+        b.onclick = () => toggleVault(cards[Number(b.dataset.mSave)]);
+      });
+      $('moodResults').querySelectorAll('[data-m-card]').forEach((b) => {
+        b.onclick = () => openInStudio(cards[Number(b.dataset.mCard)]);
+      });
+    }
+
+    /* =================================================================
+       FULL 66-BOOK BIBLE READER
+    ================================================================= */
+    function initReaderSelectors() {
+      const ot = BOOKS.filter((b) => b[3] === 'OT').map((b) => `<option value="${b[0]}">${b[1]}</option>`).join('');
+      const nt = BOOKS.filter((b) => b[3] === 'NT').map((b) => `<option value="${b[0]}">${b[1]}</option>`).join('');
+      $('readerBook').innerHTML = `<optgroup label="Old Testament">${ot}</optgroup><optgroup label="New Testament">${nt}</optgroup>`;
+      $('readerTranslation').value = state.readerTr;
+      syncReaderSelectors();
+      $('readerVerses').style.setProperty('--reader-size', `${state.readerSize}rem`);
+    }
+
+    function syncReaderSelectors() {
+      const bookMeta = BOOKS.find((b) => b[0] === state.readerPos.book) || BOOKS[42];
+      $('readerBook').value = bookMeta[0];
+      $('readerChapter').innerHTML = Array.from({ length: bookMeta[2] }, (_, i) =>
+        `<option value="${i + 1}">${i + 1}</option>`
+      ).join('');
+      const ch = Math.min(Math.max(1, state.readerPos.chapter), bookMeta[2]);
+      state.readerPos.chapter = ch;
+      $('readerChapter').value = String(ch);
+    }
+
+    function renderReaderVerses(data) {
+      state.readerVerses = data.verses;
+      $('readerHeading').textContent = `${data.bookName} ${data.chapter}`;
+      $('readerAttribution').textContent = `${data.trName} · Tap any verse for highlights, notes & cards`;
+
+      $('readerVerses').innerHTML = data.verses.map((v) => {
+        const key = `${data.bookId}:${data.chapter}:${v.verse}`;
+        const hl = state.highlights[key] || '';
+        const hasNote = Boolean(state.notes[key]?.text);
+        return `<span class="r-verse ${hl ? 'hl-' + hl : ''}" data-rv="${v.verse}"><span class="r-num">${v.verse}</span>${esc(v.text)}${hasNote ? '<span class="r-dot" title="Has study note"></span>' : ''}</span> `;
+      }).join('');
+
+      $('readerVerses').querySelectorAll('.r-verse').forEach((el) => {
+        el.onclick = () => {
+          const num = Number(el.dataset.rv);
+          const v = data.verses.find((x) => x.verse === num);
+          if (v) openVerseAction(data.bookId, data.bookName, data.chapter, v.verse, v.text, data.tr);
+        };
+      });
+    }
+
+    async function loadReaderChapter() {
+      const { book, chapter } = state.readerPos;
+      $('readerVerses').innerHTML = `<div class="empty-msg">Loading chapter…</div>`;
+      try {
+        const data = await fetchChapter(book, chapter, state.readerTr);
+        renderReaderVerses(data);
+        saveJSON(STORE.readerPos, state.readerPos);
+      } catch {
+        $('readerVerses').innerHTML = `<div class="empty-msg">Could not load this chapter right now. Try switching translation or checking your connection.</div>`;
+      }
+    }
+
+    $('readerBook').onchange = () => {
+      state.readerPos = { book: $('readerBook').value, chapter: 1 };
+      syncReaderSelectors();
+      loadReaderChapter();
+    };
+    $('readerChapter').onchange = () => {
+      state.readerPos.chapter = Number($('readerChapter').value);
+      loadReaderChapter();
+    };
+    $('readerTranslation').onchange = () => {
+      state.readerTr = $('readerTranslation').value;
+      saveJSON(STORE.readerTr, state.readerTr);
+      loadReaderChapter();
+    };
+    $('readerPrev').onclick = () => {
+      const idx = BOOKS.findIndex((b) => b[0] === state.readerPos.book);
+      if (state.readerPos.chapter > 1) state.readerPos.chapter--;
+      else if (idx > 0) state.readerPos = { book: BOOKS[idx - 1][0], chapter: BOOKS[idx - 1][2] };
+      syncReaderSelectors(); loadReaderChapter(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    $('readerNext').onclick = () => {
+      const idx = BOOKS.findIndex((b) => b[0] === state.readerPos.book);
+      const maxCh = BOOKS[idx][2];
+      if (state.readerPos.chapter < maxCh) state.readerPos.chapter++;
+      else if (idx < BOOKS.length - 1) state.readerPos = { book: BOOKS[idx + 1][0], chapter: 1 };
+      syncReaderSelectors(); loadReaderChapter(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    $('readerFontDown').onclick = () => {
+      state.readerSize = Math.max(1.05, Number((state.readerSize - 0.12).toFixed(2)));
+      $('readerVerses').style.setProperty('--reader-size', `${state.readerSize}rem`);
+      saveJSON(STORE.readerSize, state.readerSize);
+    };
+    $('readerFontUp').onclick = () => {
+      state.readerSize = Math.min(2.1, Number((state.readerSize + 0.12).toFixed(2)));
+      $('readerVerses').style.setProperty('--reader-size', `${state.readerSize}rem`);
+      saveJSON(STORE.readerSize, state.readerSize);
+    };
+    $('readerSpeakBtn').onclick = () => {
+      if (!state.readerVerses.length) return;
+      const full = state.readerVerses.map((v) => v.text).join(' ');
+      speakText(`${$('readerHeading').textContent}. ${full}`);
+    };
+
+    // Verse Action Modal
+    function openVerseAction(bookId, bookName, chapter, verse, text, tr) {
+      const key = `${bookId}:${chapter}:${verse}`;
+      const ref = `${bookName} ${chapter}:${verse}`;
+      state.activeVa = { key, ref, text, tr };
+      $('vaRef').textContent = ref;
+      $('vaSub').textContent = tr;
+      $('vaText').textContent = text;
+      $('vaNoteInput').value = state.notes[key]?.text || '';
+      updateSaveBtnUI($('vaSaveVaultBtn'), ref);
+      $('verseActionOverlay').classList.add('open');
+    }
+    $('closeVaBtn').onclick = () => $('verseActionOverlay').classList.remove('open');
+    $('verseActionOverlay').onclick = (e) => { if (e.target === $('verseActionOverlay')) $('verseActionOverlay').classList.remove('open'); };
+
+    $('vaHighlights').querySelectorAll('[data-hl]').forEach((b) => {
+      b.onclick = () => {
+        if (!state.activeVa) return;
+        const color = b.dataset.hl;
+        if (color) state.highlights[state.activeVa.key] = color;
+        else delete state.highlights[state.activeVa.key];
+        saveJSON(STORE.highlights, state.highlights);
+        loadReaderChapter();
+        toast(color ? 'Verse highlighted ✦' : 'Highlight cleared');
+      };
+    });
+    $('vaSaveNoteBtn').onclick = () => {
+      if (!state.activeVa) return;
+      const text = $('vaNoteInput').value.trim();
+      if (text) {
+        state.notes[state.activeVa.key] = { ref: state.activeVa.ref, verseText: state.activeVa.text, text, date: todayKey() };
+        toast('Study note saved');
+      } else {
+        delete state.notes[state.activeVa.key];
+        toast('Study note removed');
+      }
+      saveJSON(STORE.notes, state.notes);
+      loadReaderChapter();
+      $('verseActionOverlay').classList.remove('open');
+    };
+    $('vaSaveVaultBtn').onclick = () => {
+      if (!state.activeVa) return;
+      toggleVault(state.activeVa);
+      updateSaveBtnUI($('vaSaveVaultBtn'), state.activeVa.ref);
+    };
+    $('vaCardBtn').onclick = () => {
+      if (!state.activeVa) return;
+      $('verseActionOverlay').classList.remove('open');
+      openInStudio(state.activeVa);
+    };
+    $('vaCompareBtn').onclick = () => {
+      if (!state.activeVa) return;
+      $('verseActionOverlay').classList.remove('open');
+      openCompare(state.activeVa.ref);
+    };
+    $('vaSpeakBtn').onclick = () => { if (state.activeVa) speakText(`${state.activeVa.ref}. ${state.activeVa.text}`); };
+    $('vaCopyBtn').onclick = () => { if (state.activeVa) copyStr(`“${state.activeVa.text}” — ${state.activeVa.ref} (${state.activeVa.tr})`); };
+
+    /* =================================================================
+       COMPARE TRANSLATIONS MODAL
+    ================================================================= */
+    async function openCompare(ref) {
+      $('compareTitle').textContent = ref;
+      $('compareBody').innerHTML = `<div class="empty-msg">Comparing WEB, KJV, ASV &amp; BBE…</div>`;
+      $('compareOverlay').classList.add('open');
+
+      const codes = ['web', 'kjv', 'asv', 'bbe'];
+      const results = [];
+      for (const c of codes) {
+        try {
+          const v = await fetchVerseRef(ref, c);
+          results.push(v);
+        } catch {}
+      }
+      if (!results.length) {
+        $('compareBody').innerHTML = `<div class="empty-msg">Could not load translations right now.</div>`;
+        return;
+      }
+      $('compareBody').innerHTML = results.map((v) => `
+        <div class="compare-item">
+          <strong>${esc(v.trName)} (${esc(v.tr)})</strong>
+          <p>“${esc(v.text)}”</p>
+        </div>
+      `).join('');
+    }
+    $('closeCompareBtn').onclick = () => $('compareOverlay').classList.remove('open');
+    $('compareOverlay').onclick = (e) => { if (e.target === $('compareOverlay')) $('compareOverlay').classList.remove('open'); };
+
+    /* =================================================================
+       SHAREABLE VERSE CARD STUDIO (1080 × 1350 PNG Canvas)
+    ================================================================= */
+    function openInStudio(v) {
+      $('studioRefInput').value = v.ref;
+      $('studioTextInput').value = v.text;
+      $('studioSubInput').value = v.tr || 'WEB';
+      switchView('studio');
+      drawVerseCard();
+    }
+
+    const CARD_STYLES = {
+      burgundy: { bgA: '#1A040E', bgB: '#53102D', glow: 'rgba(244,114,182,0.34)', text: '#FFF9FB', accent: '#F9A8D4', muted: 'rgba(255,230,241,0.64)', star: '255,244,249' },
+      petal: { bgA: '#701039', bgB: '#D97CA5', glow: 'rgba(255,240,247,0.35)', text: '#FFFFFF', accent: '#FFE4EE', muted: 'rgba(255,245,250,0.78)', star: '255,255,255' },
+      ivory: { bgA: '#FDF8F2', bgB: '#EFE0CE', glow: 'rgba(217,168,118,0.28)', text: '#2C141D', accent: '#8F1545', muted: 'rgba(72,34,48,0.58)', star: '157,23,77' },
+      midnight: { bgA: '#080C1E', bgB: '#231D4E', glow: 'rgba(167,139,250,0.32)', text: '#F6F7FF', accent: '#C4B5FD', muted: 'rgba(215,222,252,0.64)', star: '240,243,255' }
+    };
+
+    function wrapLines(ctx, text, maxW) {
+      const words = text.split(/\s+/).filter(Boolean);
+      const lines = [];
+      let cur = '';
+      for (const word of words) {
+        const test = cur ? `${cur} ${word}` : word;
+        if (ctx.measureText(test).width > maxW && cur) {
+          lines.push(cur);
+          cur = word;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function drawStarOnCanvas(ctx, x, y, r, rgb, a) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = `rgba(${rgb},${a})`;
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(0.18 * r, -0.18 * r, r, 0);
+      ctx.quadraticCurveTo(0.18 * r, 0.18 * r, 0, r);
+      ctx.quadraticCurveTo(-0.18 * r, 0.18 * r, -r, 0);
+      ctx.quadraticCurveTo(-0.18 * r, -0.18 * r, 0, -r);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawVerseCard() {
+      const canvas = $('verseCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1350;
+      const st = CARD_STYLES[state.studioStyle] || CARD_STYLES.burgundy;
+      const ref = $('studioRefInput').value.trim() || state.dailyVerse?.ref || 'Psalm 23:1';
+      const body = $('studioTextInput').value.trim() || state.dailyVerse?.text || 'The Lord is my shepherd; I shall not want.';
+      const sub = $('studioSubInput').value.trim() || state.dailyVerse?.tr || 'WEB';
+      const showStars = $('studioStarsToggle').checked;
+      const useItalic = $('studioItalicToggle').checked;
+      const showBrand = $('studioBrandToggle').checked;
+
+      // Gradient Backdrop
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, st.bgA);
+      g.addColorStop(1, st.bgB);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      const rg = ctx.createRadialGradient(W * 0.78, H * 0.18, 20, W * 0.78, H * 0.18, 620);
+      rg.addColorStop(0, st.glow);
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Hairline editorial frame
+      ctx.strokeStyle = st.muted;
+      ctx.lineWidth = 2;
+      ctx.globalAlpha = 0.35;
+      ctx.strokeRect(56, 56, W - 112, H - 112);
+      ctx.globalAlpha = 1;
+
+      if (showStars) {
+        const pts = [
+          [170,210,16,0.72],[890,190,22,0.8],[230,1080,14,0.58],[850,1040,18,0.68],
+          [540,145,12,0.62],[120,620,9,0.5],[945,560,11,0.52],[310,330,6,0.45],
+          [760,360,7,0.45],[700,1150,8,0.5],[400,1180,6,0.42]
+        ];
+        pts.forEach(([x, y, r, a]) => drawStarOnCanvas(ctx, x, y, r, st.star, a));
+      }
+
+      // Dynamic Scripture sizing
+      const fontSize = body.length > 260 ? 44 : (body.length > 170 ? 52 : (body.length > 95 ? 60 : 68));
+      const lineHeight = fontSize * 1.38;
+      ctx.font = `${useItalic ? 'italic ' : ''}500 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillStyle = st.text;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const lines = wrapLines(ctx, `“${body}”`, W - 210);
+      const blockH = lines.length * lineHeight;
+      let startY = H * 0.48 - blockH / 2 + lineHeight / 2;
+      lines.forEach((ln, idx) => ctx.fillText(ln, W / 2, startY + idx * lineHeight));
+
+      // Divider line
+      const divY = Math.min(H - 250, startY + lines.length * lineHeight + 28);
+      ctx.strokeStyle = st.accent;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 44, divY);
+      ctx.lineTo(W / 2 + 44, divY);
+      ctx.stroke();
+
+      // Reference
+      ctx.font = '700 32px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.fillStyle = st.accent;
+      ctx.fillText(ref.toUpperCase(), W / 2, divY + 62);
+
+      if (sub) {
+        ctx.font = '600 22px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.fillStyle = st.muted;
+        ctx.fillText(sub.toUpperCase(), W / 2, divY + 104);
+      }
+
+      if (showBrand) {
+        ctx.font = '600 24px "Cormorant Garamond", Georgia, serif';
+        ctx.fillStyle = st.muted;
+        ctx.fillText('✦  KoraBible', W / 2, H - 102);
+      }
+    }
+
+    ['studioRefInput','studioTextInput','studioSubInput'].forEach((id) => $(id).addEventListener('input', drawVerseCard));
+    ['studioStarsToggle','studioItalicToggle','studioBrandToggle'].forEach((id) => $(id).addEventListener('change', drawVerseCard));
+    $('studioStyleBtns').querySelectorAll('.swatch').forEach((b) => {
+      b.onclick = () => {
+        $('studioStyleBtns').querySelectorAll('.swatch').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        state.studioStyle = b.dataset.style;
+        drawVerseCard();
+      };
+    });
+    $('studioFetchBtn').onclick = async () => {
+      const ref = $('studioRefInput').value.trim();
+      if (!ref) return;
+      try {
+        const v = await fetchVerseRef(ref, state.tr);
+        $('studioRefInput').value = v.ref;
+        $('studioTextInput').value = v.text;
+        $('studioSubInput').value = v.tr;
+        drawVerseCard();
+        toast(`Loaded ${v.ref}`);
+      } catch {
+        toast('Could not find that reference');
+      }
+    };
+    $('studioDownloadBtn').onclick = () => {
+      drawVerseCard();
+      const canvas = $('verseCanvas');
+      const a = document.createElement('a');
+      const slug = ($('studioRefInput').value || 'korabible').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      a.download = `korabible-${slug}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      toast('Card downloaded ✦');
+    };
+    $('studioCopyTextBtn').onclick = () => {
+      copyStr(`“${$('studioTextInput').value.trim()}” — ${$('studioRefInput').value.trim()} (${$('studioSubInput').value.trim()})`);
+    };
+
+    /* =================================================================
+       VAULT, PRAYERS, NOTES, REFLECTIONS & BACKUP
+    ================================================================= */
+    function toggleVault(v) {
+      const idx = state.vault.findIndex((x) => x.ref.toLowerCase() === v.ref.toLowerCase());
+      if (idx >= 0) {
+        state.vault.splice(idx, 1);
+        toast('Removed from Saved Verses');
+      } else {
+        state.vault.unshift({ ref: v.ref, text: v.text, tr: v.tr || state.tr.toUpperCase(), date: todayKey() });
+        toast('Saved to your Vault ✦');
+      }
+      saveJSON(STORE.vault, state.vault);
+    }
+
+    $('journalTabs').querySelectorAll('.sub-tab').forEach((b) => {
+      b.onclick = () => {
+        $('journalTabs').querySelectorAll('.sub-tab').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        ['prayers','vault','notes','reflections'].forEach((t) => {
+          $(`jpane-${t}`).style.display = t === b.dataset.jtab ? 'block' : 'none';
+        });
+        renderJournalAll();
+      };
+    });
+
+    $('prayerForm').onsubmit = (e) => {
+      e.preventDefault();
+      const text = $('prayerInput').value.trim();
+      if (!text) return;
+      state.prayers.unshift({
+        id: `pr-${Date.now()}`,
+        text,
+        tag: $('prayerTag').value,
+        date: todayKey(),
+        answered: false,
+        testimony: ''
+      });
+      saveJSON(STORE.prayers, state.prayers);
+      $('prayerInput').value = '';
+      renderPrayers();
+      toast('Prayer recorded');
+    };
+
+    function renderPrayers() {
+      if (!state.prayers.length) {
+        $('prayerList').innerHTML = `<div class="empty-msg">No prayers written yet. Start softly above—everything stays private on this device.</div>`;
+        return;
+      }
+      $('prayerList').innerHTML = state.prayers.map((p) => `
+        <div class="entry-card ${p.answered ? 'answered' : ''}">
+          <div class="entry-top">
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span class="tag-pill">${esc(p.tag)}</span>
+              ${p.answered ? `<span class="tag-pill answered-tag">Answered ✓</span>` : ''}
+            </div>
+            <span class="entry-date">${esc(p.date)}</span>
+          </div>
+          <p class="entry-text">${esc(p.text)}</p>
+          <div class="entry-actions">
+            <button class="btn btn-glass btn-sm" data-p-ans="${esc(p.id)}">${p.answered ? 'Unmark' : 'Mark Answered'}</button>
+            <button class="btn btn-glass btn-sm" data-p-del="${esc(p.id)}">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      $('prayerList').querySelectorAll('[data-p-ans]').forEach((b) => {
+        b.onclick = () => {
+          const item = state.prayers.find((x) => x.id === b.dataset.pAns);
+          if (item) { item.answered = !item.answered; saveJSON(STORE.prayers, state.prayers); renderPrayers(); }
+        };
+      });
+      $('prayerList').querySelectorAll('[data-p-del]').forEach((b) => {
+        b.onclick = () => {
+          state.prayers = state.prayers.filter((x) => x.id !== b.dataset.pDel);
+          saveJSON(STORE.prayers, state.prayers);
+          renderPrayers();
+        };
+      });
+    }
+
+    function renderJournalAll() {
+      renderPrayers();
+      // Vault
+      if (!state.vault.length) {
+        $('vaultList').innerHTML = `<div class="empty-msg">No saved verses yet. Tap <strong>♡ Save Verse</strong> on any passage.</div>`;
+      } else {
+        $('vaultList').innerHTML = state.vault.map((v, i) => `
+          <div class="entry-card">
+            <div class="entry-top">
+              <span class="tag-pill">${esc(v.ref)} · ${esc(v.tr)}</span>
+              <span class="entry-date">${esc(v.date || '')}</span>
+            </div>
+            <p class="serif" style="font-size:1.28rem; line-height:1.45;">“${esc(v.text)}”</p>
+            <div class="entry-actions">
+              <button class="btn btn-glass btn-sm" data-v-card="${i}">Make Card</button>
+              <button class="btn btn-glass btn-sm" data-v-del="${i}">Remove</button>
+            </div>
+          </div>
+        `).join('');
+        $('vaultList').querySelectorAll('[data-v-card]').forEach((b) => b.onclick = () => openInStudio(state.vault[Number(b.dataset.vCard)]));
+        $('vaultList').querySelectorAll('[data-v-del]').forEach((b) => b.onclick = () => {
+          state.vault.splice(Number(b.dataset.vDel), 1);
+          saveJSON(STORE.vault, state.vault);
+          renderJournalAll();
+        });
+      }
+
+      // Notes
+      const noteEntries = Object.entries(state.notes);
+      if (!noteEntries.length) {
+        $('notesList').innerHTML = `<div class="empty-msg">No study notes yet. Open <strong>Read</strong> and tap any verse to add a note.</div>`;
+      } else {
+        $('notesList').innerHTML = noteEntries.map(([k, n]) => `
+          <div class="entry-card">
+            <div class="entry-top">
+              <span class="tag-pill">${esc(n.ref)}</span>
+              <span class="entry-date">${esc(n.date || '')}</span>
+            </div>
+            <p class="entry-text">${esc(n.text)}</p>
+            <div class="entry-actions">
+              <button class="btn btn-glass btn-sm" data-n-del="${esc(k)}">Delete</button>
+            </div>
+          </div>
+        `).join('');
+        $('notesList').querySelectorAll('[data-n-del]').forEach((b) => b.onclick = () => {
+          delete state.notes[b.dataset.nDel];
+          saveJSON(STORE.notes, state.notes);
+          renderJournalAll();
+        });
+      }
+
+      // Reflections
+      if (!state.reflections.length) {
+        $('reflectionsList').innerHTML = `<div class="empty-msg">No daily reflections saved yet. Write one right below today’s Daily Word.</div>`;
+      } else {
+        $('reflectionsList').innerHTML = state.reflections.map((r, i) => `
+          <div class="entry-card">
+            <div class="entry-top">
+              <span class="tag-pill">${esc(r.ref || 'Daily Word')}</span>
+              <span class="entry-date">${esc(r.date)}</span>
+            </div>
+            <p class="entry-text">${esc(r.text)}</p>
+            <div class="entry-actions">
+              <button class="btn btn-glass btn-sm" data-r-del="${i}">Delete</button>
+            </div>
+          </div>
+        `).join('');
+        $('reflectionsList').querySelectorAll('[data-r-del]').forEach((b) => b.onclick = () => {
+          state.reflections.splice(Number(b.dataset.rDel), 1);
+          saveJSON(STORE.reflections, state.reflections);
+          renderJournalAll();
+        });
+      }
+    }
+
+    $('exportBackupBtn').onclick = () => {
+      const data = {
+        exportedAt: new Date().toISOString(),
+        vault: state.vault,
+        highlights: state.highlights,
+        notes: state.notes,
+        prayers: state.prayers,
+        reflections: state.reflections,
+        checkins: state.checkins,
+        planDone: state.planDone
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `korabible-backup-${todayKey()}.json`;
+      a.click();
+      toast('Backup exported');
+    };
+
+    $('importBackupInput').onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (Array.isArray(parsed.vault)) { state.vault = parsed.vault; saveJSON(STORE.vault, state.vault); }
+        if (parsed.highlights && typeof parsed.highlights === 'object') { state.highlights = parsed.highlights; saveJSON(STORE.highlights, state.highlights); }
+        if (parsed.notes && typeof parsed.notes === 'object') { state.notes = parsed.notes; saveJSON(STORE.notes, state.notes); }
+        if (Array.isArray(parsed.prayers)) { state.prayers = parsed.prayers; saveJSON(STORE.prayers, state.prayers); }
+        if (Array.isArray(parsed.reflections)) { state.reflections = parsed.reflections; saveJSON(STORE.reflections, state.reflections); }
+        if (Array.isArray(parsed.checkins)) { state.checkins = parsed.checkins; saveJSON(STORE.checkins, state.checkins); }
+        if (Array.isArray(parsed.planDone)) { state.planDone = parsed.planDone; saveJSON(STORE.planDone, state.planDone); }
+        renderJournalAll(); renderStreak(); renderPlan();
+        toast('Backup restored ✦');
+      } catch {
+        toast('Invalid backup JSON file');
+      }
+      e.target.value = '';
+    };
+
+    /* =================================================================
+       AUDIO: SPEECH READ-ALOUD + AMBIENT SANCTUARY SOUNDS (Web Audio)
+    ================================================================= */
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) { toast('Read-aloud not supported on this browser'); return; }
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        toast('Read-aloud stopped');
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.88;
+      u.pitch = 1.0;
+      window.speechSynthesis.speak(u);
+      toast('Reading aloud… (tap Listen again to stop)');
+    }
+
+    function copyStr(s) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(s).then(() => toast('Copied to clipboard ✦')).catch(() => toast('Copy blocked by browser'));
+      } else {
+        toast('Copy unavailable');
+      }
+    }
+
+    let audioCtx = null, masterGain = null, activeAmbNodes = [], ambMode = 'off';
+    function stopAmbient() {
+      activeAmbNodes.forEach((n) => { try { n.stop?.(); n.disconnect?.(); } catch {} });
+      activeAmbNodes = [];
+    }
+    function startAmbient(mode) {
+      ambMode = mode;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { toast('Ambient audio unavailable'); return; }
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = (Number($('ambVol').value) / 100) * 0.24;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      stopAmbient();
+      if (mode === 'off') return;
+
+      if (mode === 'rain') {
+        const len = audioCtx.sampleRate * 3;
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + white * 0.029;
+          b1 = 0.985 * b1 + white * 0.032;
+          b2 = 0.950 * b2 + white * 0.048;
+          data[i] = (b0 + b1 + b2 + white * 0.04) * 0.8;
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass'; filter.frequency.value = 1150;
+        src.connect(filter); filter.connect(masterGain); src.start();
+        activeAmbNodes.push(src, filter);
+      } else if (mode === 'pad') {
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass'; filter.frequency.value = 420;
+        filter.connect(masterGain);
+        [130.81, 196.0, 293.66, 329.63].forEach((freq) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sine'; osc.frequency.value = freq;
+          g.gain.value = 0.16;
+          osc.connect(g); g.connect(filter); osc.start();
+          activeAmbNodes.push(osc, g);
+        });
+        activeAmbNodes.push(filter);
+      }
+    }
+
+    $('ambientBtn').onclick = (e) => { e.stopPropagation(); $('ambientPanel').classList.toggle('open'); };
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.ambient-wrap')) $('ambientPanel').classList.remove('open');
+    });
+    document.querySelectorAll('.ambient-opt').forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll('.ambient-opt').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        startAmbient(b.dataset.amb);
+        toast(b.dataset.amb === 'off' ? 'Sound off' : `Playing ${b.textContent} ✦`);
+      };
+    });
+    $('ambVol').oninput = () => {
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime((Number($('ambVol').value) / 100) * 0.24, audioCtx.currentTime, 0.08);
+      }
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        $('compareOverlay').classList.remove('open');
+        $('verseActionOverlay').classList.remove('open');
+        $('ambientPanel').classList.remove('open');
+      }
+    });
+
+    /* INIT */
+    applyTheme(state.theme);
+    initReaderSelectors();
+    renderMoodChips();
+    renderStreak();
+    renderPlan();
+    loadTodayReflection();
+    loadDailyVerse();
+  </script>
+</body>
+</html>
