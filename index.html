@@ -143,7 +143,15 @@
     }
     .chapter-kicker { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
     .chapter-title { font-family: var(--font-read); font-size: clamp(1.9rem, 3.2vw, 2.7rem); font-weight: 600; line-height: 1.05; }
-    .audio-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .audio-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .audio-bar {
+      display: none; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 10px 12px; margin-bottom: 16px; border-radius: 12px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .audio-bar.show { display: flex; }
+    .audio-bar audio { flex: 1; min-width: 210px; height: 36px; }
+    .audio-label { font-size: 0.76rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
     .verse-container { font-family: var(--font-read); font-size: var(--reader-size); line-height: 1.68; }
     .verse-container.sans { font-family: var(--font-ui); font-size: calc(var(--reader-size) * 0.78); line-height: 1.75; }
     .sec-heading {
@@ -157,6 +165,7 @@
     }
     .verse:hover { background: var(--accent-soft); }
     .verse.selected { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .verse.reading { background: var(--accent-soft); box-shadow: inset 0 -2px 0 var(--accent); }
     .verse.hl-gold { background: var(--hl-gold); }
     .verse.hl-rose { background: var(--hl-rose); }
     .verse.hl-sage { background: var(--hl-sage); }
@@ -291,6 +300,7 @@
       position: fixed; top: 72px; right: 20px; z-index: 90; background: var(--text); color: var(--bg);
       padding: 10px 16px; border-radius: 12px; font-size: 0.84rem; font-weight: 500;
       opacity: 0; transform: translateY(-8px); pointer-events: none; transition: .2s;
+      max-width: min(360px, calc(100vw - 40px));
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
@@ -346,10 +356,7 @@
         <div class="toolbar-group">
           <select class="pill-select" id="bookSelect" aria-label="Book"></select>
           <select class="pill-select" id="chapterSelect" aria-label="Chapter"></select>
-          <select class="pill-select" id="transSelect" aria-label="Translation">
-            <option value="BSB">BSB (Berean Standard)</option>
-            <option value="engwebp">WEB (World English)</option>
-          </select>
+          <select class="pill-select" id="transSelect" aria-label="Translation"></select>
         </div>
         <div class="toolbar-group">
           <input class="pill-input" id="chapterSearch" type="search" placeholder="Search chapter…" />
@@ -374,6 +381,7 @@
 
           <div class="audio-row">
             <button class="icon-btn" id="speakBtn">Listen</button>
+            <button class="icon-btn" id="altAudioBtn" title="Switch between studio narration and device voice">Human Audio (BSB)</button>
             <select class="pill-select" id="rateSelect" aria-label="Speech speed">
               <option value="0.9">0.9× speed</option>
               <option value="1" selected>1.0× speed</option>
@@ -381,6 +389,13 @@
             </select>
             <button class="icon-btn" id="commentaryBtn">Commentary</button>
             <button class="icon-btn" id="markReadBtn">Mark Read</button>
+          </div>
+
+          <div class="audio-bar" id="audioBar">
+            <span class="audio-label" id="audioLabel">BSB Audio</span>
+            <select class="pill-select" id="readerSelect" aria-label="Narrator" style="display:none;padding:4px 8px;font-size:.78rem;"></select>
+            <audio id="bibleAudio" controls preload="none"></audio>
+            <button class="icon-btn" id="closeAudioBar" title="Stop & close audio">✕</button>
           </div>
 
           <div class="verse-container" id="verseContainer">Loading Scripture…</div>
@@ -566,8 +581,11 @@
             Import Backup <input type="file" id="importInput" accept="application/json" hidden />
           </label>
         </div>
+        <p style="font-size:.78rem;color:var(--muted);line-height:1.5;">
+          <strong>Versions:</strong> BSB (with studio MP3 audio), KJV, and WEB load from AO Lab's Free Use Bible API. NLT, NKJV, GNT (Good News), ESV, CSB, NASB, and AMP load from Bolls.life. NIV is not available without a licensed API.Bible key.
+        </p>
         <p style="font-size:.78rem;color:var(--muted);line-height:1.45;">
-          Shortcuts: <strong>← / →</strong> previous/next chapter · <strong>W</strong> cycle Read / Split / Watch. Scripture powered by AO Lab's Free Use Bible API.
+          Shortcuts: <strong>← / →</strong> previous/next chapter · <strong>W</strong> cycle Read / Split / Watch.
         </p>
       </div>
     </div>
@@ -620,6 +638,21 @@
       { id:'3JN', name:'3 John', ch:1, t:'NT' }, { id:'JUD', name:'Jude', ch:1, t:'NT' },
       { id:'REV', name:'Revelation', ch:22, t:'NT' }
     ];
+
+    /* Curated everyday English translations */
+    const TRANS_LIST = [
+      { id:'BSB',     label:'BSB',  name:'BSB — Berean Standard (Audio)', source:'helloao', group:'Popular (Free & Open)' },
+      { id:'eng_kjv', label:'KJV',  name:'KJV — King James Version',      source:'helloao', fallbackBolls:'KJV', group:'Popular (Free & Open)' },
+      { id:'engwebp', label:'WEB',  name:'WEB — World English Bible',     source:'helloao', group:'Popular (Free & Open)' },
+      { id:'NLT',     label:'NLT',  name:'NLT — New Living Translation',  source:'bolls',   group:'More Common Editions' },
+      { id:'NKJV',    label:'NKJV', name:'NKJV — New King James Version', source:'bolls',   group:'More Common Editions' },
+      { id:'GNT',     label:'GNT',  name:'GNT — Good News Bible',         source:'bolls',   group:'More Common Editions' },
+      { id:'ESV',     label:'ESV',  name:'ESV — English Standard Version',source:'bolls',   group:'More Common Editions' },
+      { id:'CSB17',   label:'CSB',  name:'CSB — Christian Standard Bible',source:'bolls',   group:'More Common Editions' },
+      { id:'NASB',    label:'NASB', name:'NASB — New American Standard',  source:'bolls',   group:'More Common Editions' },
+      { id:'AMP',     label:'AMP',  name:'AMP — Amplified Bible',         source:'bolls',   group:'More Common Editions' }
+    ];
+    const TRANS_MAP = Object.fromEntries(TRANS_LIST.map(t => [t.id, t]));
 
     /* Verified live-action films (LUMO Project Films) with exact chapter timestamps */
     const MOVIES = {
@@ -731,18 +764,32 @@
       streak: 0, lastReadDate: null
     };
     let state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORE_KEY) || '{}'));
+    if (!TRANS_MAP[state.trans]) state.trans = 'BSB';
+
     const cache = new Map();
     let currentContent = [];
     let currentVerses = [];
+    let currentAudioLinks = null;
+    let currentAudioTimings = null;
+    let audioSourceTrans = null;
     let selectedVerseNum = null;
     let activeCardPalette = 'burgundy';
     let ambientCtx = null, ambientGain = null, ambientOn = false;
+
+    /* Robust Speech / Audio state */
     let speaking = false;
+    let ttsQueue = [];
+    let ttsIdx = 0;
+    let ttsUtterance = null;
+    let ttsToken = 0;
+    let cachedVoices = [];
 
     const $ = id => document.getElementById(id);
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
     const bookObj = id => BOOKS.find(b => b.id === id) || BOOKS[0];
+    const bookNum = id => BOOKS.findIndex(b => b.id === id) + 1;
+    const transLabel = id => (TRANS_MAP[id] && TRANS_MAP[id].label) || id;
     const verseKey = (b, c, v) => `${b}.${c}.${v}`;
 
     function toast(msg) {
@@ -750,7 +797,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toast.t);
-      toast.t = setTimeout(() => el.classList.remove('show'), 2200);
+      toast.t = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
     function applyTheme() {
@@ -769,36 +816,21 @@
       const nt = BOOKS.filter(b => b.t === 'NT').map(b => `<option value="${b.id}">${b.name}</option>`).join('');
       $('bookSelect').innerHTML = `<optgroup label="Old Testament">${ot}</optgroup><optgroup label="New Testament">${nt}</optgroup>`;
       $('bookSelect').value = state.book;
-      fillChapters();
+
+      const groups = [...new Set(TRANS_LIST.map(t => t.group))];
+      $('transSelect').innerHTML = groups.map(g =>
+        `<optgroup label="${esc(g)}">${TRANS_LIST.filter(t => t.group === g).map(t =>
+          `<option value="${t.id}">${esc(t.name)}</option>`).join('')}</optgroup>`
+      ).join('');
       $('transSelect').value = state.trans;
+
+      fillChapters();
     }
     function fillChapters() {
       const b = bookObj(state.book);
       $('chapterSelect').innerHTML = Array.from({ length: b.ch }, (_, i) => `<option value="${i+1}">Chapter ${i+1}</option>`).join('');
       if (state.ch > b.ch) state.ch = 1;
       $('chapterSelect').value = state.ch;
-    }
-
-    async function loadTranslations() {
-      try {
-        const res = await fetch('https://bible.helloao.org/api/available_translations.json');
-        if (!res.ok) return;
-        const data = await res.json();
-        const existing = new Set(['BSB', 'engwebp']);
-        const extras = (data.translations || [])
-          .filter(t => (t.language === 'eng' || t.languageEnglishName === 'English') && !existing.has(t.id))
-          .slice(0, 14);
-        if (extras.length) {
-          const sel = $('transSelect');
-          extras.forEach(t => {
-            const opt = document.createElement('option');
-            opt.value = t.id;
-            opt.textContent = `${t.shortName || t.id} (${(t.englishName || t.name || '').slice(0, 26)})`;
-            sel.appendChild(opt);
-          });
-          sel.value = state.trans;
-        }
-      } catch (_) {}
     }
 
     function extractVerseText(content) {
@@ -812,12 +844,58 @@
       }).join('').replace(/\s+/g, ' ').trim();
     }
 
-    async function fetchChapter(trans, bookId, ch) {
-      const key = `${trans}/${bookId}/${ch}`;
-      if (cache.has(key)) return cache.get(key);
-      const res = await fetch(`https://bible.helloao.org/api/${encodeURIComponent(trans)}/${bookId}/${ch}.json`);
+    function cleanBollsText(raw) {
+      const stripped = String(raw || '')
+        .replace(/<S>[\s\S]*?<\/S>/gi, '')
+        .replace(/<sup[^>]*>[\s\S]*?<\/sup>/gi, '')
+        .replace(/<br\s*\/?>/gi, ' ');
+      const doc = new DOMParser().parseFromString(stripped, 'text/html');
+      return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+
+    async function fetchBolls(transId, bookId, ch) {
+      const res = await fetch(`https://bolls.life/get-text/${encodeURIComponent(transId)}/${bookNum(bookId)}/${ch}/`);
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json();
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length) {
+        throw new Error('This edition is temporarily unavailable.');
+      }
+      const firstText = String(rows[0].text || '').toLowerCase();
+      if (rows.length === 1 && (firstText.includes('removed') || firstText.includes('withdrawn') || firstText.includes('no longer available'))) {
+        throw new Error('This translation has been withdrawn by its publisher.');
+      }
+      return {
+        chapter: {
+          content: rows.map(r => ({
+            type: 'verse',
+            number: Number(r.verse),
+            content: [cleanBollsText(r.text)]
+          }))
+        },
+        thisChapterAudioLinks: null
+      };
+    }
+
+    async function fetchChapter(transId, bookId, ch) {
+      const key = `${transId}/${bookId}/${ch}`;
+      if (cache.has(key)) return cache.get(key);
+      const meta = TRANS_MAP[transId] || TRANS_MAP.BSB;
+      let data;
+      if (meta.source === 'bolls') {
+        data = await fetchBolls(meta.id, bookId, ch);
+      } else {
+        try {
+          const res = await fetch(`https://bible.helloao.org/api/${encodeURIComponent(meta.id)}/${bookId}/${ch}.json`);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          data = await res.json();
+        } catch (err) {
+          if (meta.fallbackBolls) {
+            data = await fetchBolls(meta.fallbackBolls, bookId, ch);
+          } else {
+            throw err;
+          }
+        }
+      }
       cache.set(key, data);
       return data;
     }
@@ -843,8 +921,7 @@
       movieTab.classList.toggle('active', state.vtype === 'movie' && !!mov);
       ovTab.classList.toggle('active', state.vtype === 'overview' && !!ov);
 
-      const isLocal = location.protocol === 'file:';
-      $('localWarn').classList.toggle('show', isLocal);
+      $('localWarn').classList.toggle('show', location.protocol === 'file:');
 
       const wrap = $('playerWrap');
       const strip = $('sceneStrip');
@@ -919,18 +996,24 @@
         }
         return '';
       }).join('');
-      cont.innerHTML = html || '<p style="color:var(--muted)">No verses returned for this translation. Try switching to BSB or WEB.</p>';
+      cont.innerHTML = html || '<p style="color:var(--muted)">No verses returned for this translation. Try BSB, KJV, or WEB.</p>';
       cont.querySelectorAll('.verse').forEach(el => el.onclick = () => selectVerse(Number(el.dataset.v), el));
-      $('readStatus').textContent = `${currentVerses.length} verses · ${state.trans}`;
+      $('readStatus').textContent = `${currentVerses.length} verses · ${transLabel(state.trans)}`;
+    }
+
+    function updateAudioButtons() {
+      const hasNativeAudio = !!(currentAudioLinks && Object.keys(currentAudioLinks).length);
+      $('altAudioBtn').textContent = hasNativeAudio ? 'Device Voice' : 'Human Audio (BSB)';
     }
 
     async function renderChapter() {
-      stopSpeak();
+      stopAllAudio();
       clearVerseSelection();
       const b = bookObj(state.book);
       $('chapterKicker').textContent = `${b.t === 'OT' ? 'Old Testament' : 'New Testament'} · ${b.ch} chapters`;
       $('chapterTitle').textContent = `${b.name} ${state.ch}`;
       $('bookSelect').value = state.book;
+      $('transSelect').value = state.trans;
       fillChapters();
       $('commentaryBox').classList.remove('show');
       $('commentaryBox').innerHTML = '';
@@ -943,17 +1026,25 @@
       $('quickWatchBtn').textContent = mov ? 'Watch Movie' : ov ? 'Watch Guide' : 'Find Visual';
       renderVideo();
 
+      currentAudioLinks = null;
+      currentAudioTimings = null;
+      audioSourceTrans = null;
+
       const cont = $('verseContainer');
       cont.textContent = 'Loading Scripture…';
       try {
         const data = await fetchChapter(state.trans, state.book, state.ch);
         currentContent = (data.chapter && data.chapter.content) || [];
+        if (data.thisChapterAudioLinks && typeof data.thisChapterAudioLinks === 'object' && Object.keys(data.thisChapterAudioLinks).length) {
+          currentAudioLinks = data.thisChapterAudioLinks;
+        }
         renderVerses();
       } catch (e) {
         currentContent = [];
         currentVerses = [];
-        cont.innerHTML = `<p style="color:var(--muted)">Could not load ${esc(b.name)} ${state.ch} (${esc(e.message)}). Check your internet connection or switch translation.</p>`;
+        cont.innerHTML = `<p style="color:var(--muted)">Could not load ${esc(b.name)} ${state.ch} in ${esc(transLabel(state.trans))} (${esc(e.message)}). Try switching to BSB, KJV, or WEB.</p>`;
       }
+      updateAudioButtons();
       save();
     }
 
@@ -1012,32 +1103,248 @@
       return f ? f.txt : '';
     }
 
-    /* Listen (Web Speech API) */
-    function stopSpeak() {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    function highlightReadingVerse(vnum, scroll = true) {
+      document.querySelectorAll('.verse.reading').forEach(v => v.classList.remove('reading'));
+      if (!vnum) return;
+      const el = document.querySelector(`.verse[data-v="${vnum}"]`);
+      if (el) {
+        el.classList.add('reading');
+        if (scroll) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    /* -------- TWO-LAYER AUDIO: 1) REAL HUMAN MP3  2) FIXED VERSE-BY-VERSE SPEECH -------- */
+    function stopAllAudio() {
+      ttsToken++;
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
       speaking = false;
+      ttsQueue = [];
+      ttsIdx = 0;
+      ttsUtterance = null;
+
+      const aud = $('bibleAudio');
+      aud.pause();
+      aud.removeAttribute('src');
+      aud.load();
+      $('audioBar').classList.remove('show');
       $('speakBtn').textContent = 'Listen';
       $('speakBtn').classList.remove('on');
+      $('altAudioBtn').classList.remove('on');
+      highlightReadingVerse(null);
     }
-    function toggleSpeak() {
-      if (!('speechSynthesis' in window)) return toast('Read-aloud not supported in this browser.');
-      if (speaking) { stopSpeak(); return; }
-      const text = currentVerses.map(v => `${v.txt}`).join(' ');
-      if (!text) return;
-      const u = new SpeechSynthesisUtterance(`${bookObj(state.book).name} chapter ${state.ch}. ${text}`);
-      u.rate = Number($('rateSelect').value) || 1;
-      u.onend = stopSpeak;
+
+    function refreshVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const v = window.speechSynthesis.getVoices();
+      if (v && v.length) cachedVoices = v;
+    }
+    if ('speechSynthesis' in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function pickEnglishVoice() {
+      refreshVoices();
+      if (!cachedVoices.length) return null;
+      return (
+        cachedVoices.find(v => /^en[-_](GH|NG|GB|ZA)/i.test(v.lang)) ||
+        cachedVoices.find(v => /^en[-_]US/i.test(v.lang) && /natural|neural|google|samantha|aria|guy|jenny/i.test(v.name)) ||
+        cachedVoices.find(v => /^en/i.test(v.lang)) ||
+        cachedVoices[0]
+      );
+    }
+
+    function splitLongText(text, maxLen = 220) {
+      const clean = String(text || '').trim();
+      if (clean.length <= maxLen) return [clean];
+      const parts = clean.match(/[^.!?;:]+[.!?;:]*\s*/g) || [clean];
+      const chunks = [];
+      let buf = '';
+      for (const p of parts) {
+        if ((buf + p).length > maxLen && buf) { chunks.push(buf.trim()); buf = p; }
+        else buf += p;
+      }
+      if (buf.trim()) chunks.push(buf.trim());
+      return chunks;
+    }
+
+    function startSpeechFallback() {
+      if (!('speechSynthesis' in window)) {
+        toast('Device voice not supported here. Tap "Human Audio (BSB)" to hear studio narration.');
+        return;
+      }
+      if (!currentVerses.length) {
+        toast('Load a chapter first.');
+        return;
+      }
+      stopAllAudio();
+      const myToken = ttsToken;
+
+      ttsQueue = [{ vnum: null, text: `${bookObj(state.book).name}, chapter ${state.ch}.` }];
+      currentVerses.forEach(v => {
+        splitLongText(v.txt).forEach(chunk => ttsQueue.push({ vnum: v.num, text: chunk }));
+      });
+      ttsIdx = 0;
       speaking = true;
       $('speakBtn').textContent = 'Stop';
       $('speakBtn').classList.add('on');
-      window.speechSynthesis.speak(u);
+      if (currentAudioLinks) $('altAudioBtn').classList.add('on');
+
+      const speakNext = () => {
+        if (myToken !== ttsToken || !speaking) return;
+        if (ttsIdx >= ttsQueue.length) {
+          stopAllAudio();
+          return;
+        }
+        const item = ttsQueue[ttsIdx++];
+        highlightReadingVerse(item.vnum);
+        const u = new SpeechSynthesisUtterance(item.text);
+        const voice = pickEnglishVoice();
+        if (voice) { u.voice = voice; u.lang = voice.lang; }
+        else u.lang = 'en-US';
+        u.rate = Number($('rateSelect').value) || 1;
+        u.onend = () => {
+          if (myToken !== ttsToken) return;
+          setTimeout(speakNext, 60);
+        };
+        u.onerror = (ev) => {
+          if (myToken !== ttsToken) return;
+          if (ev.error === 'canceled' || ev.error === 'interrupted') return;
+          stopAllAudio();
+          toast('Device voice failed on this browser — tap "Human Audio (BSB)" instead.');
+        };
+        ttsUtterance = u;
+        try {
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          window.speechSynthesis.speak(u);
+        } catch (_) {
+          stopAllAudio();
+          toast('Voice blocked by browser. Try "Human Audio (BSB)".');
+        }
+      };
+
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+      setTimeout(() => {
+        if (myToken === ttsToken) speakNext();
+      }, 90);
     }
+
+    async function loadAudioTimings(transId, bookId, ch, reader) {
+      currentAudioTimings = null;
+      try {
+        const res = await fetch(`https://bible.helloao.org/api/${encodeURIComponent(transId)}/${bookId}/${ch}.${encodeURIComponent(reader)}.audioTimings.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.verses) && data.verses.length && typeof data.verses[0] === 'number') {
+          currentAudioTimings = data.verses;
+        }
+      } catch (_) {}
+    }
+
+    async function playHumanAudio(linksObj, sourceTransId) {
+      const readers = Object.keys(linksObj || {});
+      if (!readers.length) return startSpeechFallback();
+
+      stopAllAudio();
+      audioSourceTrans = sourceTransId;
+      const aud = $('bibleAudio');
+      const rSel = $('readerSelect');
+
+      rSel.innerHTML = readers.map(r => `<option value="${esc(r)}">${esc(r.charAt(0).toUpperCase() + r.slice(1))}</option>`).join('');
+      rSel.style.display = readers.length > 1 ? 'inline-block' : 'none';
+
+      const loadReader = async (readerKey) => {
+        const url = linksObj[readerKey];
+        if (!url) return;
+        aud.src = url;
+        aud.playbackRate = Number($('rateSelect').value) || 1;
+        $('audioLabel').textContent = `${transLabel(sourceTransId)} Audio`;
+        $('audioBar').classList.add('show');
+        $('speakBtn').textContent = 'Stop';
+        $('speakBtn').classList.add('on');
+        if (sourceTransId === state.trans) {
+          loadAudioTimings(sourceTransId, state.book, state.ch, readerKey);
+        } else {
+          currentAudioTimings = null;
+        }
+        try {
+          await aud.play();
+        } catch (_) {
+          toast('Tap the Play button on the audio bar below to start listening.');
+        }
+      };
+
+      rSel.onchange = () => loadReader(rSel.value);
+      await loadReader(readers[0]);
+    }
+
+    async function toggleMainListen() {
+      const aud = $('bibleAudio');
+      if (speaking || $('audioBar').classList.contains('show') || !aud.paused) {
+        stopAllAudio();
+        return;
+      }
+      if (currentAudioLinks && Object.keys(currentAudioLinks).length) {
+        await playHumanAudio(currentAudioLinks, state.trans);
+      } else {
+        startSpeechFallback();
+      }
+    }
+
+    async function toggleAltAudio() {
+      if (currentAudioLinks && Object.keys(currentAudioLinks).length) {
+        if (speaking) { stopAllAudio(); return; }
+        startSpeechFallback();
+      } else {
+        toast('Loading BSB studio audio…');
+        try {
+          const bsbData = await fetchChapter('BSB', state.book, state.ch);
+          if (bsbData.thisChapterAudioLinks && Object.keys(bsbData.thisChapterAudioLinks).length) {
+            await playHumanAudio(bsbData.thisChapterAudioLinks, 'BSB');
+          } else {
+            toast('No studio audio available for this chapter. Using device voice.');
+            startSpeechFallback();
+          }
+        } catch (_) {
+          toast('Could not load BSB audio. Check your connection.');
+        }
+      }
+    }
+
+    $('bibleAudio').ontimeupdate = () => {
+      if (!currentAudioTimings || audioSourceTrans !== state.trans) return;
+      const t = $('bibleAudio').currentTime;
+      let vNum = 0;
+      for (let i = 0; i < currentAudioTimings.length; i++) {
+        if (t >= currentAudioTimings[i]) vNum = i + 1;
+        else break;
+      }
+      if (vNum) highlightReadingVerse(vNum, false);
+    };
+    $('bibleAudio').onended = () => {
+      highlightReadingVerse(null);
+      $('speakBtn').textContent = 'Listen';
+      $('speakBtn').classList.remove('on');
+    };
+    $('bibleAudio').onerror = () => {
+      if (!$('bibleAudio').getAttribute('src')) return;
+      toast('Audio file could not play here — switching to device voice.');
+      startSpeechFallback();
+    };
+    $('rateSelect').onchange = () => {
+      const r = Number($('rateSelect').value) || 1;
+      $('bibleAudio').playbackRate = r;
+    };
+    $('closeAudioBar').onclick = stopAllAudio;
 
     /* Offline Ambient Warm Pad (Web Audio API) */
     function toggleAmbient() {
       if (!ambientOn) {
         try {
           ambientCtx = ambientCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (ambientCtx.state === 'suspended') ambientCtx.resume().catch(() => {});
           const master = ambientCtx.createGain();
           master.gain.setValueAtTime(0.001, ambientCtx.currentTime);
           master.gain.exponentialRampToValueAtTime(0.045, ambientCtx.currentTime + 1.2);
@@ -1265,7 +1572,7 @@
 
       ctx.fillStyle = pal[3];
       ctx.font = '600 28px Inter, system-ui, sans-serif';
-      const ref = `${bookObj(state.book).name} ${state.ch}:${selectedVerseNum} (${state.trans})`.toUpperCase();
+      const ref = `${bookObj(state.book).name} ${state.ch}:${selectedVerseNum} (${transLabel(state.trans)})`.toUpperCase();
       ctx.fillText(ref, 540, Math.min(930, startY + lines.length * lh + 54));
 
       ctx.globalAlpha = 0.65;
@@ -1288,7 +1595,8 @@
     $('vidNextBtn').onclick = () => stepChapter(1);
     $('quickWatchBtn').onclick = () => setMode(state.mode === 'read' ? 'split' : 'watch');
     $('switchToReadBtn').onclick = () => setMode('split');
-    $('speakBtn').onclick = toggleSpeak;
+    $('speakBtn').onclick = toggleMainListen;
+    $('altAudioBtn').onclick = toggleAltAudio;
     $('ambientBtn').onclick = toggleAmbient;
     $('commentaryBtn').onclick = toggleCommentary;
     $('markReadBtn').onclick = markRead;
@@ -1345,7 +1653,7 @@
       a.click();
     };
     $('vbCopy').onclick = async () => {
-      const txt = `"${getSelectedVerseText()}" — ${bookObj(state.book).name} ${state.ch}:${selectedVerseNum} (${state.trans})`;
+      const txt = `"${getSelectedVerseText()}" — ${bookObj(state.book).name} ${state.ch}:${selectedVerseNum} (${transLabel(state.trans)})`;
       try { await navigator.clipboard.writeText(txt); toast('Copied to clipboard'); } catch (_) { toast('Copy blocked'); }
     };
     $('vbClose').onclick = clearVerseSelection;
@@ -1370,6 +1678,7 @@
       r.onload = () => {
         try {
           state = Object.assign({}, defaultState, JSON.parse(r.result));
+          if (!TRANS_MAP[state.trans]) state.trans = 'BSB';
           save(); applyTheme(); applyFont(); populateSelectors(); setMode(state.mode); renderChapter();
           closeModal('settingsModal'); toast('Backup imported');
         } catch (_) { toast('Invalid JSON file'); }
@@ -1394,7 +1703,6 @@
     renderSanctuary();
     setMode(state.mode);
     renderChapter();
-    loadTranslations();
   </script>
 </body>
 </html>
