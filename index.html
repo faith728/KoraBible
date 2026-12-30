@@ -1,331 +1,507 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="parchment">
+<html lang="en" data-theme="mist">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>KoraBible — Visual Bible & Cinema</title>
+  <meta name="theme-color" content="#F3F5F2" id="themeColorMeta" />
+  <title>KoraBible — Calm Visual Bible & Cinema</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #faf6ee;
-      --surface: #ffffff;
-      --surface-soft: #f2ebe0;
-      --text: #251d1a;
-      --muted: #6e5f58;
-      --border: rgba(37, 29, 26, 0.11);
-      --accent: #6e2438;
-      --accent-soft: rgba(110, 36, 56, 0.1);
-      --gold: #b48a48;
-      --hl-gold: rgba(240, 198, 92, 0.34);
-      --hl-rose: rgba(214, 118, 138, 0.25);
-      --hl-sage: rgba(114, 173, 136, 0.27);
-      --hl-sky: rgba(105, 162, 214, 0.25);
-      --shadow: 0 12px 34px rgba(38, 28, 22, 0.08);
+    /* -------- CALM THEME PALETTES -------- */
+    :root,
+    [data-theme="mist"] {
+      --bg: #f3f5f2;
+      --bg-glow: radial-gradient(ellipse 70% 50% at 80% 0%, rgba(124, 158, 144, 0.11), transparent 65%),
+                 radial-gradient(ellipse 55% 40% at 10% 100%, rgba(164, 192, 182, 0.08), transparent 60%);
+      --surface: #fbfcfa;
+      --surface-soft: #e7ede8;
+      --surface-glass: rgba(243, 245, 242, 0.84);
+      --player-glass: rgba(251, 252, 250, 0.92);
+      --text: #27322d;
+      --muted: #65736c;
+      --border: rgba(39, 50, 45, 0.085);
+      --accent: #4c6b62;
+      --accent-hover: #3e5951;
+      --accent-ink: #fbfcfa;
+      --accent-soft: rgba(76, 107, 98, 0.09);
+      --vnum: #7d938a;
+      --hero-bg: linear-gradient(135deg, #e5ece7 0%, #eff1ea 60%, #f1eee7 100%);
+      --hero-text: #25302b;
+      --hero-muted: #5b6a63;
+      --hero-pill: rgba(255, 255, 255, 0.65);
+      --hl-gold: rgba(229, 206, 148, 0.36);
+      --hl-rose: rgba(222, 180, 178, 0.34);
+      --hl-sage: rgba(161, 198, 176, 0.35);
+      --hl-sky: rgba(164, 196, 214, 0.35);
+      --shadow-soft: 0 8px 30px rgba(34, 48, 42, 0.055);
+      --shadow-float: 0 14px 40px rgba(34, 48, 42, 0.11);
       --font-read: 'Cormorant Garamond', Georgia, serif;
       --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
-      --reader-size: 23px;
-      --radius: 16px;
+      --reader-size: 24px;
+      --radius: 18px;
     }
-    [data-theme="midnight"] {
-      --bg: #100f15;
-      --surface: #181620;
-      --surface-soft: #221f2d;
-      --text: #f0eae0;
-      --muted: #a69c95;
-      --border: rgba(240, 234, 224, 0.11);
-      --accent: #d4a66a;
-      --accent-soft: rgba(212, 166, 106, 0.14);
-      --gold: #c96f86;
-      --hl-gold: rgba(235, 189, 77, 0.22);
-      --hl-rose: rgba(214, 118, 138, 0.24);
-      --hl-sage: rgba(114, 173, 136, 0.22);
-      --hl-sky: rgba(105, 162, 214, 0.24);
-      --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+
+    [data-theme="sand"] {
+      --bg: #f5f1ea;
+      --bg-glow: radial-gradient(ellipse 70% 50% at 85% 0%, rgba(196, 178, 148, 0.13), transparent 65%),
+                 radial-gradient(ellipse 50% 45% at 8% 95%, rgba(182, 172, 148, 0.08), transparent 60%);
+      --surface: #fcf9f4;
+      --surface-soft: #eae3d7;
+      --surface-glass: rgba(245, 241, 234, 0.86);
+      --player-glass: rgba(252, 249, 244, 0.93);
+      --text: #342d27;
+      --muted: #73695f;
+      --border: rgba(52, 45, 39, 0.085);
+      --accent: #6b6550;
+      --accent-hover: #565140;
+      --accent-ink: #fcf9f4;
+      --accent-soft: rgba(107, 101, 80, 0.1);
+      --vnum: #988b76;
+      --hero-bg: linear-gradient(135deg, #ece4d7 0%, #f3efe6 65%, #eeeae1 100%);
+      --hero-text: #322b25;
+      --hero-muted: #695f55;
+      --hero-pill: rgba(255, 255, 255, 0.62);
+      --hl-gold: rgba(226, 200, 134, 0.36);
+      --hl-rose: rgba(218, 176, 170, 0.34);
+      --hl-sage: rgba(164, 192, 168, 0.34);
+      --hl-sky: rgba(166, 192, 206, 0.34);
+      --shadow-soft: 0 8px 30px rgba(52, 43, 34, 0.055);
+      --shadow-float: 0 14px 40px rgba(52, 43, 34, 0.11);
     }
-    [data-theme="linen"] {
-      --bg: #f6f6f2;
-      --surface: #ffffff;
-      --surface-soft: #eaece6;
-      --text: #1d2422;
-      --muted: #5a6965;
-      --border: rgba(29, 36, 34, 0.1);
-      --accent: #244a42;
-      --accent-soft: rgba(36, 74, 66, 0.1);
-      --gold: #9a7c48;
-      --shadow: 0 10px 28px rgba(24, 38, 34, 0.07);
+
+    [data-theme="dusk"] {
+      --bg: #171d1f;
+      --bg-glow: radial-gradient(ellipse 65% 45% at 80% 0%, rgba(112, 152, 140, 0.1), transparent 65%),
+                 radial-gradient(ellipse 55% 40% at 10% 100%, rgba(92, 124, 138, 0.09), transparent 60%);
+      --surface: #20272a;
+      --surface-soft: #283135;
+      --surface-glass: rgba(23, 29, 31, 0.84);
+      --player-glass: rgba(32, 39, 42, 0.92);
+      --text: #e3e9e7;
+      --muted: #93a29d;
+      --border: rgba(227, 233, 231, 0.085);
+      --accent: #8eb0a4;
+      --accent-hover: #a2c1b6;
+      --accent-ink: #161d1c;
+      --accent-soft: rgba(142, 176, 164, 0.14);
+      --vnum: #78988c;
+      --hero-bg: linear-gradient(135deg, #212c2d 0%, #1e2629 100%);
+      --hero-text: #e3e9e7;
+      --hero-muted: #9aa8a3;
+      --hero-pill: rgba(255, 255, 255, 0.07);
+      --hl-gold: rgba(218, 194, 134, 0.22);
+      --hl-rose: rgba(209, 155, 154, 0.22);
+      --hl-sage: rgba(142, 186, 163, 0.22);
+      --hl-sky: rgba(143, 181, 206, 0.22);
+      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.26);
+      --shadow-float: 0 16px 44px rgba(0, 0, 0, 0.42);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { background: var(--bg); color: var(--text); font-family: var(--font-ui); min-height: 100vh; }
+    html, body {
+      background: var(--bg);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: var(--font-ui);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
     button, input, select, textarea { font-family: inherit; color: inherit; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    svg.ico { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-    /* Header */
+    /* -------- HEADER -------- */
     .topbar {
       position: sticky; top: 0; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 20px;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(14px);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 12px 24px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.02em; font-size: 1rem; white-space: nowrap; }
-    .brand-mark {
-      width: 30px; height: 30px; border-radius: 9px;
-      display: grid; place-items: center;
-      background: var(--accent); color: #fff; font-family: var(--font-read); font-size: 1.2rem; font-weight: 700;
+    .brand {
+      display: flex; align-items: center; gap: 9px;
+      font-family: var(--font-read); font-size: 1.35rem; font-weight: 600;
+      letter-spacing: 0.01em; white-space: nowrap; color: var(--text);
     }
-    [data-theme="midnight"] .brand-mark { color: #151218; }
-    .nav-tabs { display: flex; gap: 4px; background: var(--surface-soft); padding: 4px; border-radius: 999px; }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      color: var(--accent); font-family: var(--font-read); font-size: 1.05rem; font-weight: 600;
+    }
+    .nav-tabs { display: flex; gap: 2px; }
     .nav-btn {
       border: 0; background: transparent; padding: 7px 14px; border-radius: 999px;
-      font-size: 0.85rem; font-weight: 500; cursor: pointer; color: var(--muted); transition: .18s ease;
+      font-size: 0.84rem; font-weight: 500; cursor: pointer; color: var(--muted); transition: .2s ease;
     }
-    .nav-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .nav-btn:hover { color: var(--text); background: var(--accent-soft); }
+    .nav-btn.active { background: var(--surface-soft); color: var(--text); }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+
+    .theme-dots {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 7px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+    }
+    .theme-dot {
+      width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid transparent;
+      cursor: pointer; transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .theme-dot:hover { transform: scale(1.12); }
+    .theme-dot.active { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent); }
+    .theme-dot[data-set-theme="mist"] { background: #a8bdb3; }
+    .theme-dot[data-set-theme="sand"] { background: #d6c8b2; }
+    .theme-dot[data-set-theme="dusk"] { background: #2d3d40; }
+
     .icon-btn {
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      border-radius: 10px; padding: 7px 10px; font-size: 0.82rem; font-weight: 500;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: .15s;
+      border-radius: 999px; padding: 7px 12px; font-size: 0.8rem; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: background .18s, border-color .18s, color .18s;
+      white-space: nowrap;
     }
-    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .icon-btn.on { background: var(--accent); color: #fff; border-color: var(--accent); }
-    [data-theme="midnight"] .icon-btn.on { color: #151218; }
+    .icon-btn:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
+    .icon-btn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .icon-btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+    .icon-btn.ghost:hover { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 
-    /* Shell */
-    .shell { max-width: 1380px; margin: 0 auto; padding: 20px 20px 96px; }
-    .view { display: none; animation: fade .22s ease; }
+    /* -------- SHELL -------- */
+    .shell { max-width: 1320px; margin: 0 auto; padding: 20px 24px 128px; }
+    .view { display: none; animation: calmFade .3s ease; }
     .view.active { display: block; }
-    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes calmFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Reader Controls */
+    /* -------- READER TOOLBAR (QUIET HAIRLINE) -------- */
     .reader-toolbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 10px 14px; margin-bottom: 16px; box-shadow: var(--shadow);
+      padding: 0 0 14px; margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
     }
-    .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .toolbar-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .pill-select, .pill-input {
-      border: 1px solid var(--border); background: var(--surface-soft);
-      border-radius: 10px; padding: 7px 11px; font-size: 0.85rem; font-weight: 500; outline: none;
+      border: 1px solid var(--border); background: var(--surface);
+      border-radius: 999px; padding: 7px 13px; font-size: 0.82rem; font-weight: 500;
+      outline: none; transition: border-color .18s;
     }
-    .pill-input { width: 150px; font-weight: 400; }
+    .pill-select:hover, .pill-input:focus { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+    .pill-input { width: 152px; font-weight: 400; color: var(--text); }
+    .pill-input::placeholder { color: var(--muted); }
     .segmented {
-      display: inline-flex; background: var(--surface-soft); padding: 3px; border-radius: 11px; gap: 2px;
+      display: inline-flex; background: var(--surface-soft); padding: 3px; border-radius: 999px; gap: 2px;
     }
     .seg-btn {
-      border: 0; background: transparent; padding: 6px 12px; border-radius: 8px;
-      font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--muted); transition: .15s;
+      border: 0; background: transparent; padding: 5px 13px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 500; cursor: pointer; color: var(--muted); transition: .18s;
     }
-    .seg-btn.active { background: var(--accent); color: #fff; }
-    [data-theme="midnight"] .seg-btn.active { color: #151218; }
+    .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
 
-    /* Layout modes */
-    .reader-grid { display: grid; gap: 20px; align-items: start; }
-    .reader-grid.mode-read { grid-template-columns: minmax(0, 780px); justify-content: center; }
+    /* -------- LAYOUT MODES -------- */
+    .reader-grid { display: grid; gap: 36px; align-items: start; }
+    .reader-grid.mode-read { grid-template-columns: minmax(0, 690px); justify-content: center; }
     .reader-grid.mode-read .cinema-pane { display: none; }
-    .reader-grid.mode-split { grid-template-columns: minmax(0, 1.12fr) minmax(360px, 0.96fr); }
-    .reader-grid.mode-watch { grid-template-columns: minmax(0, 1080px); justify-content: center; }
+    .reader-grid.mode-split { grid-template-columns: minmax(0, 1.08fr) minmax(350px, 0.92fr); }
+    .reader-grid.mode-watch { grid-template-columns: minmax(0, 980px); justify-content: center; }
     .reader-grid.mode-watch .scripture-pane { display: none; }
 
-    /* Scripture Pane */
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 26px 28px; box-shadow: var(--shadow);
+    /* -------- OPEN SCRIPTURE CANVAS -------- */
+    .scripture-pane {
+      padding: 8px 6px 24px;
     }
     .chapter-head {
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
-      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+      text-align: center;
+      padding: 10px 0 22px;
+      margin-bottom: 18px;
     }
-    .chapter-kicker { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
-    .chapter-title { font-family: var(--font-read); font-size: clamp(1.9rem, 3.2vw, 2.7rem); font-weight: 600; line-height: 1.05; }
-    .audio-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .audio-bar {
-      display: none; align-items: center; gap: 10px; flex-wrap: wrap;
-      padding: 10px 12px; margin-bottom: 16px; border-radius: 12px;
-      background: var(--surface-soft); border: 1px solid var(--border);
+    .chapter-kicker {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em;
+      color: var(--muted); font-weight: 500; margin-bottom: 8px;
     }
-    .audio-bar.show { display: flex; }
-    .audio-bar audio { flex: 1; min-width: 210px; height: 36px; }
-    .audio-label { font-size: 0.76rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
-    .verse-container { font-family: var(--font-read); font-size: var(--reader-size); line-height: 1.68; }
-    .verse-container.sans { font-family: var(--font-ui); font-size: calc(var(--reader-size) * 0.78); line-height: 1.75; }
+    .chapter-title {
+      font-family: var(--font-read); font-size: clamp(2.2rem, 4vw, 3.1rem);
+      font-weight: 500; line-height: 1.05; letter-spacing: -0.01em; color: var(--text);
+    }
+    .chapter-rule {
+      width: 44px; height: 1px; background: color-mix(in srgb, var(--accent) 40%, transparent);
+      margin: 18px auto 0;
+    }
+    .audio-row {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      flex-wrap: wrap; margin-bottom: 30px;
+    }
+    .verse-container {
+      font-family: var(--font-read);
+      font-size: var(--reader-size);
+      line-height: 1.86;
+      color: var(--text);
+      letter-spacing: 0.005em;
+    }
+    .verse-container.sans {
+      font-family: var(--font-ui);
+      font-size: calc(var(--reader-size) * 0.76);
+      line-height: 1.9;
+    }
     .sec-heading {
-      font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.11em; color: var(--accent); margin: 22px 0 8px;
+      font-family: var(--font-ui); font-size: 0.74rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--accent); margin: 28px 0 10px;
     }
-    .hebrew-sub { font-style: italic; color: var(--muted); font-size: 0.88em; margin-bottom: 10px; }
+    .hebrew-sub {
+      font-style: italic; color: var(--muted); font-size: 0.88em; margin-bottom: 12px;
+    }
     .verse {
-      display: inline; padding: 1px 3px; border-radius: 5px; cursor: pointer;
-      transition: background .15s ease;
+      display: inline; padding: 2px 3px; border-radius: 6px; cursor: pointer;
+      transition: background .2s ease;
     }
     .verse:hover { background: var(--accent-soft); }
-    .verse.selected { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .verse.reading { background: var(--accent-soft); box-shadow: inset 0 -2px 0 var(--accent); }
+    .verse.selected { background: var(--accent-soft); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent); }
+    .verse.reading { background: color-mix(in srgb, var(--accent) 14%, transparent); }
     .verse.hl-gold { background: var(--hl-gold); }
     .verse.hl-rose { background: var(--hl-rose); }
     .verse.hl-sage { background: var(--hl-sage); }
     .verse.hl-sky { background: var(--hl-sky); }
     .verse.search-hit { box-shadow: inset 0 -2px 0 var(--accent); }
+    .verse.has-note { border-bottom: 1px dotted color-mix(in srgb, var(--accent) 60%, transparent); }
     .vnum {
-      font-family: var(--font-ui); font-size: 0.6em; font-weight: 700;
-      color: var(--gold); vertical-align: super; margin: 0 3px 0 4px; user-select: none;
+      font-family: var(--font-ui); font-size: 0.56em; font-weight: 600;
+      color: var(--vnum); vertical-align: super; margin: 0 4px 0 4px; user-select: none;
     }
-    .vmark { font-family: var(--font-ui); font-size: 0.62em; margin-left: 2px; vertical-align: super; }
+    .vdot {
+      display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--accent); opacity: 0.7; vertical-align: super; margin-left: 2px;
+    }
     .chapter-footer {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--border); flex-wrap: wrap;
+      margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--border); flex-wrap: wrap;
     }
 
-    /* Cinema Pane */
-    .cinema-pane { position: sticky; top: 76px; }
-    .video-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    /* -------- SOFT CARDS (CINEMA, LIBRARY, MODALS) -------- */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-soft);
+    }
+    .cinema-pane { position: sticky; top: 82px; }
+    .video-tabs { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
     .player-wrap {
       position: relative; width: 100%; aspect-ratio: 16 / 9;
-      background: #0d0b0f; border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+      background: #171e20; border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
     }
     .player-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
     .player-empty {
       width: 100%; height: 100%; display: grid; place-items: center; text-align: center;
-      padding: 24px; color: #ece5dc; gap: 10px; background: radial-gradient(circle at top, #2c1b22, #0f0d12);
+      padding: 24px; color: #e4eae8;
+      background: linear-gradient(145deg, #212c2d 0%, #171d1f 100%);
     }
-    .video-meta { margin-top: 12px; }
-    .video-meta h3 { font-size: 1rem; margin-bottom: 4px; }
-    .video-meta p { font-size: 0.84rem; color: var(--muted); line-height: 1.5; }
+    .video-meta { margin-top: 14px; }
+    .video-meta h3 { font-size: 0.96rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+    .video-meta p { font-size: 0.83rem; color: var(--muted); line-height: 1.55; }
     .local-warn {
-      display: none; margin-bottom: 10px; padding: 9px 12px; border-radius: 10px;
-      background: var(--accent-soft); border: 1px solid var(--accent); font-size: 0.8rem; line-height: 1.45;
+      display: none; margin-bottom: 12px; padding: 10px 13px; border-radius: 12px;
+      background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      font-size: 0.79rem; line-height: 1.5; color: var(--text);
     }
     .local-warn.show { display: block; }
-    .scene-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+    .scene-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 13px; }
     .scene-chip {
       border: 1px solid var(--border); background: var(--surface-soft); border-radius: 999px;
-      padding: 4px 10px; font-size: 0.76rem; font-weight: 600; cursor: pointer; transition: .15s;
+      padding: 5px 11px; font-size: 0.75rem; font-weight: 500; cursor: pointer;
+      color: var(--text); transition: .18s;
     }
-    .scene-chip.active, .scene-chip:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-    [data-theme="midnight"] .scene-chip.active { color: #151218; }
+    .scene-chip.active, .scene-chip:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
     .commentary-box {
-      margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: var(--surface-soft);
-      font-size: 0.86rem; line-height: 1.6; max-height: 300px; overflow-y: auto; display: none;
+      margin-top: 24px; padding: 18px 20px; border-radius: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 0.88rem; line-height: 1.68; max-height: 320px; overflow-y: auto; display: none;
     }
     .commentary-box.show { display: block; }
 
-    /* Verse Action Bar */
-    .verse-bar {
+    /* -------- CUSTOM CALM FLOATING MINI-PLAYER -------- */
+    .mini-player {
       position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 140%);
+      z-index: 55; width: min(640px, calc(100vw - 28px));
+      display: flex; align-items: center; gap: 12px;
+      background: var(--player-glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 8px 14px 8px 9px; box-shadow: var(--shadow-float);
+      transition: transform .28s cubic-bezier(.22,.85,.35,1);
+    }
+    .mini-player.show { transform: translate(-50%, 0); }
+    .mp-play {
+      width: 38px; height: 38px; border-radius: 50%; border: 0;
+      background: var(--accent); color: var(--accent-ink);
+      display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+      transition: background .18s, transform .15s;
+    }
+    .mp-play:hover { background: var(--accent-hover); transform: scale(1.04); }
+    .mp-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .mp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mp-title { font-size: 0.78rem; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mp-time { font-size: 0.72rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .mp-range {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 999px;
+      background: var(--surface-soft); outline: none; cursor: pointer;
+    }
+    .mp-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+    }
+    .mp-range::-moz-range-thumb {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--surface);
+    }
+    .mp-ctrl {
+      border: 0; background: var(--surface-soft); color: var(--text);
+      border-radius: 999px; padding: 5px 10px; font-size: 0.73rem; font-weight: 500;
+      cursor: pointer; white-space: nowrap; transition: .15s;
+    }
+    .mp-ctrl:hover { color: var(--accent); }
+    .mp-select {
+      border: 1px solid var(--border); background: var(--surface);
+      border-radius: 999px; padding: 4px 8px; font-size: 0.72rem; display: none; outline: none;
+    }
+
+    /* -------- VERSE ACTION BAR -------- */
+    .verse-bar {
+      position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 160%);
       z-index: 60; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
-      background: var(--surface); border: 1px solid var(--border); box-shadow: 0 18px 46px rgba(0,0,0,0.22);
-      padding: 9px 12px; border-radius: 16px; max-width: calc(100vw - 24px); transition: transform .22s ease;
+      background: var(--player-glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border); box-shadow: var(--shadow-float);
+      padding: 8px 14px; border-radius: 999px; max-width: calc(100vw - 24px);
+      transition: transform .25s ease, bottom .25s ease;
     }
     .verse-bar.show { transform: translate(-50%, 0); }
-    .swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--border); cursor: pointer; }
-
-    /* Library, Sanctuary, Journal, Plan Grids */
-    .hero-banner {
-      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 62%, #1d1016));
-      color: #fff; border-radius: 20px; padding: 28px 30px; margin-bottom: 22px;
-      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    body.audio-open .verse-bar { bottom: 86px; }
+    .swatch {
+      width: 21px; height: 21px; border-radius: 50%;
+      border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--border);
+      cursor: pointer; transition: transform .15s;
     }
-    [data-theme="midnight"] .hero-banner { color: #191418; }
-    .hero-banner h1 { font-family: var(--font-read); font-size: clamp(1.9rem, 3.2vw, 2.8rem); line-height: 1.08; margin-bottom: 6px; }
-    .hero-banner p { max-width: 600px; opacity: 0.9; font-size: 0.94rem; line-height: 1.5; }
+    .swatch:hover { transform: scale(1.14); }
+
+    /* -------- CALM HERO & GRIDS -------- */
+    .hero-banner {
+      background: var(--hero-bg); color: var(--hero-text);
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: 32px 34px; margin-bottom: 26px;
+      display: flex; justify-content: space-between; align-items: center; gap: 22px; flex-wrap: wrap;
+    }
+    .hero-banner h1 {
+      font-family: var(--font-read); font-size: clamp(2rem, 3.4vw, 2.85rem);
+      font-weight: 500; line-height: 1.08; margin-bottom: 8px;
+    }
+    .hero-banner p { max-width: 580px; color: var(--hero-muted); font-size: 0.93rem; line-height: 1.6; }
     .stats-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .stat-pill {
-      background: rgba(255,255,255,0.16); border-radius: 12px; padding: 10px 14px;
-      text-align: center; min-width: 92px;
+      background: var(--hero-pill); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 18px; text-align: center; min-width: 96px;
     }
-    .stat-pill strong { display: block; font-size: 1.25rem; }
-    .stat-pill span { font-size: 0.72rem; opacity: 0.88; }
-    .section-title { font-family: var(--font-read); font-size: 1.65rem; margin: 22px 0 12px; }
-    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .stat-pill strong { display: block; font-family: var(--font-read); font-size: 1.55rem; font-weight: 600; color: var(--accent); line-height: 1.1; }
+    .stat-pill span { font-size: 0.72rem; color: var(--hero-muted); }
+
+    .section-title { font-family: var(--font-read); font-size: 1.7rem; font-weight: 500; margin: 26px 0 14px; color: var(--text); }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 16px; }
     .item-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
-      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      box-shadow: var(--shadow); transition: transform .15s, border-color .15s;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      box-shadow: var(--shadow-soft); transition: transform .2s ease, border-color .2s ease;
     }
-    .item-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .item-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
     .thumb-banner {
-      aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #141016; position: relative;
+      aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--surface-soft); position: relative;
     }
-    .thumb-banner img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.92; }
+    .thumb-banner img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.94; transition: transform .35s ease; }
+    .item-card:hover .thumb-banner img { transform: scale(1.03); }
     .thumb-badge {
-      position: absolute; bottom: 8px; right: 8px; background: rgba(15,12,16,0.82); color: #fff;
-      font-size: 0.7rem; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+      position: absolute; bottom: 8px; right: 8px; background: rgba(24, 30, 32, 0.78); color: #eef2f0;
+      font-size: 0.7rem; font-weight: 500; padding: 3px 9px; border-radius: 999px; backdrop-filter: blur(4px);
     }
     .tag {
-      display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.08em; padding: 3px 8px; border-radius: 6px;
+      display: inline-block; font-size: 0.69rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.09em; padding: 4px 10px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent); width: fit-content;
     }
     .btn-primary {
-      border: 0; background: var(--accent); color: #fff; padding: 9px 14px; border-radius: 10px;
-      font-size: 0.84rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 0; background: var(--accent); color: var(--accent-ink);
+      padding: 9px 16px; border-radius: 999px; font-size: 0.83rem; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: background .18s;
     }
-    [data-theme="midnight"] .btn-primary { color: #151218; }
+    .btn-primary:hover { background: var(--accent-hover); }
     .btn-ghost {
-      border: 1px solid var(--border); background: transparent; color: var(--text); padding: 8px 12px;
-      border-radius: 10px; font-size: 0.82rem; font-weight: 500; cursor: pointer;
+      border: 1px solid var(--border); background: transparent; color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+      cursor: pointer; transition: border-color .18s, color .18s;
     }
+    .btn-ghost:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
 
-    /* Two-column journal */
+    /* -------- JOURNAL -------- */
     .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
-    .list-item {
-      border-bottom: 1px solid var(--border); padding: 12px 0; display: flex; flex-direction: column; gap: 6px;
-    }
+    .list-item { border-bottom: 1px solid var(--border); padding: 13px 0; display: flex; flex-direction: column; gap: 6px; }
     .list-item:last-child { border-bottom: 0; }
     .textarea {
-      width: 100%; border: 1px solid var(--border); background: var(--surface-soft);
-      border-radius: 12px; padding: 11px 12px; font-size: 0.9rem; resize: vertical; min-height: 76px; outline: none;
+      width: 100%; border: 1px solid var(--border); background: var(--bg);
+      border-radius: 14px; padding: 12px 14px; font-size: 0.9rem; resize: vertical; min-height: 82px; outline: none;
+      transition: border-color .18s;
     }
+    .textarea:focus { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 
-    /* Modals */
+    /* -------- MODALS -------- */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(15,12,18,0.62); backdrop-filter: blur(4px);
+      position: fixed; inset: 0; background: rgba(24, 30, 32, 0.42); backdrop-filter: blur(6px);
       z-index: 80; display: none; place-items: center; padding: 18px;
     }
     .modal-bg.show { display: grid; }
     .modal {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      padding: 22px; width: min(540px, 100%); max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 64px rgba(0,0,0,0.38);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 24px; width: min(520px, 100%); max-height: 90vh; overflow-y: auto;
+      box-shadow: var(--shadow-float);
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .canvas-preview { width: 100%; max-width: 420px; border-radius: 14px; display: block; margin: 12px auto; border: 1px solid var(--border); }
+    .modal-head h3 { font-family: var(--font-read); font-size: 1.45rem; font-weight: 500; }
+    .canvas-preview { width: 100%; max-width: 400px; border-radius: 16px; display: block; margin: 14px auto; border: 1px solid var(--border); }
 
-    /* Toast */
+    /* -------- TOAST -------- */
     .toast {
-      position: fixed; top: 72px; right: 20px; z-index: 90; background: var(--text); color: var(--bg);
-      padding: 10px 16px; border-radius: 12px; font-size: 0.84rem; font-weight: 500;
-      opacity: 0; transform: translateY(-8px); pointer-events: none; transition: .2s;
+      position: fixed; top: 72px; right: 22px; z-index: 90;
+      background: var(--text); color: var(--bg);
+      padding: 10px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+      opacity: 0; transform: translateY(-8px); pointer-events: none; transition: .22s ease;
       max-width: min(360px, calc(100vw - 40px));
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Mobile bottom nav */
+    /* -------- MOBILE -------- */
     .mobile-nav { display: none; }
     @media (max-width: 1024px) {
-      .reader-grid.mode-split { grid-template-columns: 1fr; }
+      .reader-grid.mode-split { grid-template-columns: 1fr; gap: 22px; }
       .cinema-pane { position: static; order: -1; }
     }
     @media (max-width: 768px) {
       .nav-tabs { display: none; }
       .topbar { padding: 10px 14px; }
-      .shell { padding: 14px 12px 92px; }
-      .card { padding: 18px 16px; }
+      .shell { padding: 14px 14px 144px; }
+      .hero-banner { padding: 24px 22px; }
       .mobile-nav {
         position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
         display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
-        background: var(--surface); border-top: 1px solid var(--border); padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+        background: var(--surface-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid var(--border); padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
       }
       .mobile-nav button {
-        border: 0; background: transparent; padding: 8px 4px; border-radius: 10px;
-        font-size: 0.72rem; font-weight: 600; color: var(--muted); cursor: pointer;
+        border: 0; background: transparent; padding: 8px 4px; border-radius: 12px;
+        font-size: 0.72rem; font-weight: 500; color: var(--muted); cursor: pointer;
       }
       .mobile-nav button.active { color: var(--accent); background: var(--accent-soft); }
-      .verse-bar { bottom: 72px; }
+      .mini-player { bottom: 68px; border-radius: 20px; }
+      .verse-bar { bottom: 68px; border-radius: 20px; }
+      body.audio-open .verse-bar { bottom: 136px; }
+      .mp-ctrl.hide-sm { display: none; }
     }
   </style>
 </head>
@@ -343,9 +519,18 @@
       <button class="nav-btn" data-view="plan">7-Day Plan</button>
     </nav>
     <div class="top-actions">
-      <button class="icon-btn" id="ambientBtn" title="Toggle calm ambient sound">Sound</button>
-      <button class="icon-btn" id="themeBtn" title="Cycle theme">Theme</button>
-      <button class="icon-btn" id="settingsBtn" title="Settings & Backup">⋯</button>
+      <div class="theme-dots" role="group" aria-label="Calm theme">
+        <button class="theme-dot" data-set-theme="mist" title="Mist (Soft Sage)"></button>
+        <button class="theme-dot" data-set-theme="sand" title="Sand (Warm Paper)"></button>
+        <button class="theme-dot" data-set-theme="dusk" title="Dusk (Calm Evening)"></button>
+      </div>
+      <button class="icon-btn" id="ambientBtn" title="Toggle calm ambient sound">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span id="ambientTxt">Sound</span>
+      </button>
+      <button class="icon-btn ghost" id="settingsBtn" title="Settings & Backup" aria-label="Settings">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      </button>
     </div>
   </header>
 
@@ -359,7 +544,7 @@
           <select class="pill-select" id="transSelect" aria-label="Translation"></select>
         </div>
         <div class="toolbar-group">
-          <input class="pill-input" id="chapterSearch" type="search" placeholder="Search chapter…" />
+          <input class="pill-input" id="chapterSearch" type="search" placeholder="Find in chapter…" />
           <div class="segmented" role="group" aria-label="Reading mode">
             <button class="seg-btn active" data-mode="read">Read</button>
             <button class="seg-btn" data-mode="split">Split</button>
@@ -369,33 +554,23 @@
       </div>
 
       <div class="reader-grid mode-read" id="readerGrid">
-        <!-- Scripture -->
-        <article class="card scripture-pane">
+        <!-- Open Scripture Canvas -->
+        <article class="scripture-pane">
           <div class="chapter-head">
-            <div>
-              <div class="chapter-kicker" id="chapterKicker">New Testament · Gospel</div>
-              <h1 class="chapter-title" id="chapterTitle">John 1</h1>
-            </div>
-            <button class="icon-btn" id="quickWatchBtn">Watch Scene</button>
+            <div class="chapter-kicker" id="chapterKicker">New Testament · 21 chapters</div>
+            <h1 class="chapter-title" id="chapterTitle">John 1</h1>
+            <div class="chapter-rule"></div>
           </div>
 
           <div class="audio-row">
-            <button class="icon-btn" id="speakBtn">Listen</button>
-            <button class="icon-btn" id="altAudioBtn" title="Switch between studio narration and device voice">Human Audio (BSB)</button>
-            <select class="pill-select" id="rateSelect" aria-label="Speech speed">
-              <option value="0.9">0.9× speed</option>
-              <option value="1" selected>1.0× speed</option>
-              <option value="1.15">1.15× speed</option>
-            </select>
-            <button class="icon-btn" id="commentaryBtn">Commentary</button>
-            <button class="icon-btn" id="markReadBtn">Mark Read</button>
-          </div>
-
-          <div class="audio-bar" id="audioBar">
-            <span class="audio-label" id="audioLabel">BSB Audio</span>
-            <select class="pill-select" id="readerSelect" aria-label="Narrator" style="display:none;padding:4px 8px;font-size:.78rem;"></select>
-            <audio id="bibleAudio" controls preload="none"></audio>
-            <button class="icon-btn" id="closeAudioBar" title="Stop & close audio">✕</button>
+            <button class="icon-btn" id="speakBtn">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+              <span id="speakBtnTxt">Listen</span>
+            </button>
+            <button class="icon-btn ghost" id="altAudioBtn" title="Switch between studio narration and device voice">Human Audio (BSB)</button>
+            <button class="icon-btn ghost" id="quickWatchBtn">Watch Movie</button>
+            <button class="icon-btn ghost" id="commentaryBtn">Notes</button>
+            <button class="icon-btn ghost" id="markReadBtn">Mark Read</button>
           </div>
 
           <div class="verse-container" id="verseContainer">Loading Scripture…</div>
@@ -403,7 +578,7 @@
 
           <div class="chapter-footer">
             <button class="btn-ghost" id="prevChBtn">← Previous</button>
-            <span style="font-size:.82rem;color:var(--muted)" id="readStatus"></span>
+            <span style="font-size:.8rem;color:var(--muted)" id="readStatus"></span>
             <button class="btn-primary" id="nextChBtn">Next Chapter →</button>
           </div>
         </article>
@@ -411,22 +586,22 @@
         <!-- Synchronized Cinema Pane -->
         <aside class="card cinema-pane">
           <div class="local-warn" id="localWarn">
-            You opened this file directly via <code>file://</code>. Modern browsers omit the referrer header on local files, which makes YouTube show <strong>Error 153</strong>. Host on GitHub Pages (or <code>localhost</code>) for seamless playback, or click <strong>Open on YouTube</strong> below.
+            Opened via local <code>file://</code> — YouTube may show <strong>Error 153</strong> without a referrer header. Host on GitHub Pages (or <code>localhost</code>) for embedded playback, or tap <strong>YouTube ↗</strong> below.
           </div>
           <div class="video-tabs" id="videoTabs">
             <button class="seg-btn active" data-vtype="movie">Full Movie</button>
             <button class="seg-btn" data-vtype="overview">Animated Guide</button>
-            <button class="btn-ghost" id="openYtBtn" style="margin-left:auto;">Open on YouTube ↗</button>
+            <button class="btn-ghost" id="openYtBtn" style="margin-left:auto;padding:5px 11px;font-size:.76rem;">YouTube ↗</button>
           </div>
           <div class="player-wrap" id="playerWrap"></div>
           <div class="video-meta">
             <h3 id="videoTitle">Visual Companion</h3>
-            <p id="videoDesc">Switch chapters and the player stays synchronized whenever a chapter-level film is available.</p>
+            <p id="videoDesc">Switch chapters and the player stays synced whenever a chapter-level film is available.</p>
           </div>
           <div class="scene-strip" id="sceneStrip"></div>
-          <div class="chapter-footer" style="margin-top:16px;">
+          <div class="chapter-footer" style="margin-top:18px;padding-top:14px;">
             <button class="btn-ghost" id="vidPrevBtn">← Prev Scene</button>
-            <button class="btn-ghost" id="switchToReadBtn">Read Text</button>
+            <button class="btn-ghost" id="switchToReadBtn">Split View</button>
             <button class="btn-primary" id="vidNextBtn">Next Scene →</button>
           </div>
         </aside>
@@ -437,8 +612,8 @@
     <section class="view" id="view-watch">
       <div class="hero-banner">
         <div>
-          <h1>Watch the Bible Come Alive</h1>
-          <p>Jump straight into word-for-word Gospel &amp; Acts films synced by chapter, or watch animated visual guides across 29 books of Scripture.</p>
+          <h1>Watch Scripture Unfold</h1>
+          <p>Step into word-for-word Gospel &amp; Acts films synced by chapter, or settle into calm animated visual guides across 29 books.</p>
         </div>
         <div class="stats-row">
           <div class="stat-pill"><strong id="statFilms">3</strong><span>Full Movies</span></div>
@@ -458,7 +633,7 @@
       <div class="hero-banner">
         <div>
           <h1>Sanctuary</h1>
-          <p>Start with what your heart needs today. Each card opens the passage straight in Split Mode so you can read or watch side by side.</p>
+          <p>Begin with what your heart needs today. Each passage opens peacefully in Split View so you can read or listen at your own pace.</p>
         </div>
       </div>
       <div class="grid-cards" id="sanctuaryGrid"></div>
@@ -468,19 +643,19 @@
     <section class="view" id="view-journal">
       <div class="hero-banner">
         <div>
-          <h1>Reflections &amp; Prayer Wall</h1>
-          <p>Your highlights, bookmarks, verse notes, and private prayers stay safely in your browser storage with one-click JSON export.</p>
+          <h1>Reflections &amp; Prayer</h1>
+          <p>A quiet space for your highlights, bookmarks, verse reflections, and prayers — stored privately in your browser with JSON backup.</p>
         </div>
         <div class="stats-row">
           <div class="stat-pill"><strong id="statStreak">0</strong><span>Day Streak</span></div>
           <div class="stat-pill"><strong id="statRead">0</strong><span>Chapters Read</span></div>
-          <div class="stat-pill"><strong id="statSaved">0</strong><span>Saved Notes</span></div>
+          <div class="stat-pill"><strong id="statSaved">0</strong><span>Saved Items</span></div>
         </div>
       </div>
       <div class="two-col">
         <div class="card">
           <h2 class="section-title" style="margin-top:0;">Prayer Wall</h2>
-          <textarea class="textarea" id="prayerInput" placeholder="Write a prayer request, gratitude note, or reflection…"></textarea>
+          <textarea class="textarea" id="prayerInput" placeholder="Write a quiet prayer, gratitude note, or reflection…"></textarea>
           <div style="margin-top:10px;display:flex;justify-content:flex-end;">
             <button class="btn-primary" id="addPrayerBtn">Add Prayer</button>
           </div>
@@ -497,8 +672,8 @@
     <section class="view" id="view-plan">
       <div class="hero-banner">
         <div>
-          <h1>7-Day Visual Story Reset</h1>
-          <p>One core story each day—read the chapter, watch the animated guide or live-action scene, and check off your progress.</p>
+          <h1>7-Day Visual Reset</h1>
+          <p>One unhurried story each day — read the chapter, watch the paired scene or guide, and check off your rhythm.</p>
         </div>
         <div class="stats-row">
           <div class="stat-pill"><strong id="statPlan">0/7</strong><span>Completed</span></div>
@@ -508,19 +683,39 @@
     </section>
   </main>
 
+  <!-- Hidden native audio element driven by the custom calm mini-player -->
+  <audio id="bibleAudio" preload="none"></audio>
+
+  <!-- Custom Calm Floating Audio Mini-Player -->
+  <div class="mini-player" id="miniPlayer" role="region" aria-label="Audio Player">
+    <button class="mp-play" id="mpPlayBtn" aria-label="Play or pause">
+      <svg class="ico" id="mpPlayIcon" viewBox="0 0 24 24" style="fill:currentColor;stroke:none;"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <div class="mp-mid">
+      <div class="mp-top">
+        <span class="mp-title" id="mpTitle">John 1 · BSB Audio</span>
+        <span class="mp-time" id="mpTime">0:00 / 0:00</span>
+      </div>
+      <input type="range" class="mp-range" id="audioSeek" min="0" max="100" value="0" aria-label="Playback progress" />
+    </div>
+    <select class="mp-select" id="readerSelect" aria-label="Narrator"></select>
+    <button class="mp-ctrl hide-sm" id="mpSpeedBtn" title="Change playback speed">1.0×</button>
+    <button class="mp-ctrl" id="closeAudioBar" title="Stop & close player" aria-label="Close player">✕</button>
+  </div>
+
   <!-- Floating Verse Action Bar -->
   <div class="verse-bar" id="verseBar">
-    <span id="verseBarRef" style="font-size:.82rem;font-weight:700;margin-right:4px;"></span>
-    <button class="swatch" style="background:#f0c65c" data-hl="gold" title="Highlight Gold"></button>
-    <button class="swatch" style="background:#d6768a" data-hl="rose" title="Highlight Rose"></button>
-    <button class="swatch" style="background:#72ad88" data-hl="sage" title="Highlight Sage"></button>
-    <button class="swatch" style="background:#69a2d6" data-hl="sky" title="Highlight Sky"></button>
-    <button class="icon-btn" id="vbClearHl">Clear</button>
-    <button class="icon-btn" id="vbBookmark">Bookmark</button>
-    <button class="icon-btn" id="vbNote">Note</button>
-    <button class="icon-btn" id="vbCard">Share Card</button>
-    <button class="icon-btn" id="vbCopy">Copy</button>
-    <button class="icon-btn" id="vbClose">✕</button>
+    <span id="verseBarRef" style="font-size:.8rem;font-weight:600;margin:0 4px;"></span>
+    <button class="swatch" style="background:#e5ce94" data-hl="gold" title="Soft Sand"></button>
+    <button class="swatch" style="background:#deb4b2" data-hl="rose" title="Dusty Blush"></button>
+    <button class="swatch" style="background:#a1c6b0" data-hl="sage" title="Eucalyptus"></button>
+    <button class="swatch" style="background:#a4c4d6" data-hl="sky" title="Morning Mist"></button>
+    <button class="icon-btn ghost" id="vbClearHl" style="padding:5px 8px;">Clear</button>
+    <button class="icon-btn ghost" id="vbBookmark" style="padding:5px 8px;">Save</button>
+    <button class="icon-btn ghost" id="vbNote" style="padding:5px 8px;">Note</button>
+    <button class="icon-btn ghost" id="vbCard" style="padding:5px 8px;">Card</button>
+    <button class="icon-btn ghost" id="vbCopy" style="padding:5px 8px;">Copy</button>
+    <button class="icon-btn ghost" id="vbClose" style="padding:5px 7px;" aria-label="Close">✕</button>
   </div>
 
   <!-- Note Modal -->
@@ -528,11 +723,11 @@
     <div class="modal">
       <div class="modal-head">
         <h3 id="noteModalTitle">Verse Note</h3>
-        <button class="icon-btn" onclick="closeModal('noteModal')">✕</button>
+        <button class="icon-btn ghost" onclick="closeModal('noteModal')">✕</button>
       </div>
-      <p id="noteModalVerse" style="font-family:var(--font-read);font-size:1.15rem;color:var(--muted);margin-bottom:12px;"></p>
+      <p id="noteModalVerse" style="font-family:var(--font-read);font-size:1.2rem;color:var(--muted);line-height:1.6;margin-bottom:14px;"></p>
       <textarea class="textarea" id="noteModalInput" placeholder="Write what stood out to you…"></textarea>
-      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
         <button class="btn-ghost" onclick="closeModal('noteModal')">Cancel</button>
         <button class="btn-primary" id="saveNoteBtn">Save Note</button>
       </div>
@@ -543,14 +738,14 @@
   <div class="modal-bg" id="cardModal">
     <div class="modal">
       <div class="modal-head">
-        <h3>Verse Card Studio</h3>
-        <button class="icon-btn" onclick="closeModal('cardModal')">✕</button>
+        <h3>Share Card Studio</h3>
+        <button class="icon-btn ghost" onclick="closeModal('cardModal')">✕</button>
       </div>
       <div class="segmented" style="width:100%;justify-content:space-between;margin-bottom:10px;" id="cardPaletteBtns">
-        <button class="seg-btn active" data-pal="burgundy">Burgundy</button>
-        <button class="seg-btn" data-pal="midnight">Midnight</button>
-        <button class="seg-btn" data-pal="parchment">Ivory</button>
-        <button class="seg-btn" data-pal="forest">Forest</button>
+        <button class="seg-btn active" data-pal="mist">Mist</button>
+        <button class="seg-btn" data-pal="sand">Sand</button>
+        <button class="seg-btn" data-pal="dusk">Dusk</button>
+        <button class="seg-btn" data-pal="clay">Soft Clay</button>
       </div>
       <canvas id="verseCanvas" width="1080" height="1080" class="canvas-preview"></canvas>
       <div style="display:flex;justify-content:flex-end;gap:8px;">
@@ -563,28 +758,36 @@
   <div class="modal-bg" id="settingsModal">
     <div class="modal">
       <div class="modal-head">
-        <h3>Reader Settings &amp; Backup</h3>
-        <button class="icon-btn" onclick="closeModal('settingsModal')">✕</button>
+        <h3>Settings &amp; Backup</h3>
+        <button class="icon-btn ghost" onclick="closeModal('settingsModal')">✕</button>
       </div>
-      <div style="display:grid;gap:14px;">
-        <label style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-          <span>Font Size</span>
-          <input type="range" id="fontSizeRange" min="17" max="32" value="23" />
+      <div style="display:grid;gap:16px;">
+        <label style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.88rem;">
+          <span>Reading Size</span>
+          <input type="range" class="mp-range" id="fontSizeRange" min="18" max="32" value="24" style="max-width:170px;" />
         </label>
-        <label style="display:flex;justify-content:space-between;align-items:center;">
-          <span>Font Style</span>
+        <label style="display:flex;justify-content:space-between;align-items:center;font-size:.88rem;">
+          <span>Typeface</span>
           <button class="btn-ghost" id="fontToggleBtn">Serif (Cormorant)</button>
         </label>
-        <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <label style="display:flex;justify-content:space-between;align-items:center;font-size:.88rem;">
+          <span>Color Palette</span>
+          <div class="segmented" id="modalThemeBtns">
+            <button class="seg-btn" data-set-theme="mist">Mist</button>
+            <button class="seg-btn" data-set-theme="sand">Sand</button>
+            <button class="seg-btn" data-set-theme="dusk">Dusk</button>
+          </div>
+        </label>
+        <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn-primary" id="exportBtn">Export JSON Backup</button>
           <label class="btn-ghost" style="cursor:pointer;">
             Import Backup <input type="file" id="importInput" accept="application/json" hidden />
           </label>
         </div>
-        <p style="font-size:.78rem;color:var(--muted);line-height:1.5;">
-          <strong>Versions:</strong> BSB (with studio MP3 audio), KJV, and WEB load from AO Lab's Free Use Bible API. NLT, NKJV, GNT (Good News), ESV, CSB, NASB, and AMP load from Bolls.life. NIV is not available without a licensed API.Bible key.
+        <p style="font-size:.78rem;color:var(--muted);line-height:1.55;">
+          <strong>Translations:</strong> BSB (with studio MP3 audio), KJV, and WEB load from AO Lab's Free Use Bible API. NLT, NKJV, GNT (Good News), ESV, CSB, NASB, and AMP load from Bolls.life. NIV requires a licensed API.Bible key.
         </p>
-        <p style="font-size:.78rem;color:var(--muted);line-height:1.45;">
+        <p style="font-size:.77rem;color:var(--muted);line-height:1.45;">
           Shortcuts: <strong>← / →</strong> previous/next chapter · <strong>W</strong> cycle Read / Split / Watch.
         </p>
       </div>
@@ -639,7 +842,6 @@
       { id:'REV', name:'Revelation', ch:22, t:'NT' }
     ];
 
-    /* Curated everyday English translations */
     const TRANS_LIST = [
       { id:'BSB',     label:'BSB',  name:'BSB — Berean Standard (Audio)', source:'helloao', group:'Popular (Free & Open)' },
       { id:'eng_kjv', label:'KJV',  name:'KJV — King James Version',      source:'helloao', fallbackBolls:'KJV', group:'Popular (Free & Open)' },
@@ -654,7 +856,6 @@
     ];
     const TRANS_MAP = Object.fromEntries(TRANS_LIST.map(t => [t.id, t]));
 
-    /* Verified live-action films (LUMO Project Films) with exact chapter timestamps */
     const MOVIES = {
       MAT: {
         id: 'QbYzEnYmATM',
@@ -702,7 +903,6 @@
       }
     };
 
-    /* Verified BibleProject Animated Visual Book Guides */
     const OVERVIEWS = {
       GEN: [{ maxCh:11, id:'GQI72THyO5I', label:'Genesis 1–11' }, { maxCh:50, id:'F4isSyennFo', label:'Genesis 12–50' }],
       EXO: [{ maxCh:18, id:'jH_aojNJM3E', label:'Exodus 1–18' }],
@@ -739,10 +939,10 @@
       { tag:'Peace', title:'Overwhelmed & Anxious', book:'MAT', ch:6, note:'Watch the Sermon on the Mount scene about birds, lilies, and letting go of worry.' },
       { tag:'Comfort', title:'Grief & Heavy Hearts', book:'JHN', ch:11, note:'See Jesus weep at Bethany and speak life over Lazarus.' },
       { tag:'Strength', title:'Weary & Running Low', book:'ISA', ch:40, note:'Those who hope in the Lord renew their strength like eagles.' },
-      { tag:'Rest', title:'Late-Night Refuge', book:'PSA', ch:23, note:'The Good Shepherd leads beside quiet waters—paired with Psalms visual overview.' },
+      { tag:'Rest', title:'Late-Night Refuge', book:'PSA', ch:23, note:'The Good Shepherd leads beside quiet waters — paired with Psalms visual overview.' },
       { tag:'Wisdom', title:'Big Decisions Ahead', book:'JAS', ch:1, note:'Ask God for wisdom generously, paired with the James animated guide.' },
       { tag:'Hope', title:'Starting Over Fresh', book:'JHN', ch:3, note:'Nicodemus at night and the promise of new birth and light.' },
-      { tag:'Courage', title:'Stepping Into Uncertainty', book:'JOS', ch:1, note:'Be strong and courageous wherever you go—with Joshua animated guide.' },
+      { tag:'Courage', title:'Stepping Into Uncertainty', book:'JOS', ch:1, note:'Be strong and courageous wherever you go — with Joshua animated guide.' },
       { tag:'Grace', title:'Feeling Unworthy', book:'ROM', ch:8, note:'No condemnation and nothing can separate you from the love of God.' }
     ];
 
@@ -753,18 +953,25 @@
       { day:4, title:'Upside-Down Kingdom', ref:'Matthew 5', book:'MAT', ch:5, mode:'split', vtype:'movie', desc:'Watch the live-action Beatitudes right beside the text.' },
       { day:5, title:'The Light Shines', ref:'John 1', book:'JHN', ch:1, mode:'split', vtype:'movie', desc:'Word-for-word film opening alongside John 1.' },
       { day:6, title:'Spirit & New Church', ref:'Acts 2', book:'ACT', ch:2, mode:'split', vtype:'movie', desc:'Read Pentecost with the unabridged Acts movie & animated guide.' },
-      { day:7, title:'All Things Made New', ref:'Revelation 21', book:'REV', ch:21, mode:'split', vtype:'overview', desc:'Heaven and earth reunited—paired with Revelation 12–22 guide.' }
+      { day:7, title:'All Things Made New', ref:'Revelation 21', book:'REV', ch:21, mode:'split', vtype:'overview', desc:'Heaven and earth reunited — paired with Revelation 12–22 guide.' }
     ];
+
+    const SPEEDS = [0.9, 1, 1.15, 1.25];
+    const THEME_META_COLORS = { mist: '#F3F5F2', sand: '#F5F1EA', dusk: '#171D1F' };
+    const LEGACY_THEMES = { parchment: 'mist', linen: 'sand', midnight: 'dusk' };
 
     const STORE_KEY = 'korabible_v2';
     const defaultState = {
-      theme: 'parchment', book: 'JHN', ch: 1, trans: 'BSB', mode: 'split', vtype: 'movie',
-      sans: false, fontSize: 23,
+      theme: 'mist', book: 'JHN', ch: 1, trans: 'BSB', mode: 'read', vtype: 'movie',
+      sans: false, fontSize: 24, rate: 1,
       highlights: {}, bookmarks: {}, notes: {}, prayers: [], readChapters: {}, planDone: {},
       streak: 0, lastReadDate: null
     };
     let state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORE_KEY) || '{}'));
+    if (LEGACY_THEMES[state.theme]) state.theme = LEGACY_THEMES[state.theme];
+    if (!THEME_META_COLORS[state.theme]) state.theme = 'mist';
     if (!TRANS_MAP[state.trans]) state.trans = 'BSB';
+    if (!SPEEDS.includes(Number(state.rate))) state.rate = 1;
 
     const cache = new Map();
     let currentContent = [];
@@ -773,16 +980,21 @@
     let currentAudioTimings = null;
     let audioSourceTrans = null;
     let selectedVerseNum = null;
-    let activeCardPalette = 'burgundy';
+    let activeCardPalette = 'mist';
     let ambientCtx = null, ambientGain = null, ambientOn = false;
 
-    /* Robust Speech / Audio state */
+    /* Two-layer Audio State */
+    let audioMode = null; // 'mp3' | 'tts' | null
     let speaking = false;
+    let ttsPaused = false;
     let ttsQueue = [];
     let ttsIdx = 0;
     let ttsUtterance = null;
     let ttsToken = 0;
     let cachedVoices = [];
+
+    const ICON_PLAY = '<path d="M8 5v14l11-7z"/>';
+    const ICON_PAUSE = '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
 
     const $ = id => document.getElementById(id);
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -802,13 +1014,21 @@
 
     function applyTheme() {
       document.documentElement.setAttribute('data-theme', state.theme);
-      $('themeBtn').textContent = state.theme === 'parchment' ? 'Parchment' : state.theme === 'midnight' ? 'Midnight' : 'Linen';
+      $('themeColorMeta').setAttribute('content', THEME_META_COLORS[state.theme] || '#F3F5F2');
+      document.querySelectorAll('.theme-dot').forEach(d => d.classList.toggle('active', d.dataset.setTheme === state.theme));
+      document.querySelectorAll('#modalThemeBtns [data-set-theme]').forEach(b => b.classList.toggle('active', b.dataset.setTheme === state.theme));
     }
+
     function applyFont() {
       document.documentElement.style.setProperty('--reader-size', state.fontSize + 'px');
       $('verseContainer').classList.toggle('sans', state.sans);
       $('fontToggleBtn').textContent = state.sans ? 'Sans (Inter)' : 'Serif (Cormorant)';
       $('fontSizeRange').value = state.fontSize;
+    }
+
+    function updateSpeedLabel() {
+      const r = Number(state.rate) || 1;
+      $('mpSpeedBtn').textContent = `${r.toFixed(r % 1 === 0 ? 1 : 2).replace(/0$/, '')}×`;
     }
 
     function populateSelectors() {
@@ -823,9 +1043,9 @@
           `<option value="${t.id}">${esc(t.name)}</option>`).join('')}</optgroup>`
       ).join('');
       $('transSelect').value = state.trans;
-
       fillChapters();
     }
+
     function fillChapters() {
       const b = bookObj(state.book);
       $('chapterSelect').innerHTML = Array.from({ length: b.ch }, (_, i) => `<option value="${i+1}">Chapter ${i+1}</option>`).join('');
@@ -907,6 +1127,13 @@
       return { mov, ov };
     }
 
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const s = Math.floor(sec);
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), rem = s % 60;
+      return h ? `${h}:${String(m).padStart(2,'0')}:${String(rem).padStart(2,'0')}` : `${m}:${String(rem).padStart(2,'0')}`;
+    }
+
     function renderVideo() {
       const b = bookObj(state.book);
       const { mov, ov } = getVisualForChapter(state.book, state.ch);
@@ -956,20 +1183,15 @@
         ytWatchUrl = extraSearch;
         wrap.innerHTML = `<div class="player-empty">
           <div>
-            <div style="font-family:var(--font-read);font-size:1.55rem;margin-bottom:6px;">${esc(b.name)} ${state.ch}</div>
-            <p style="font-size:.86rem;opacity:.82;max-width:340px;margin:0 auto 14px;">We haven't mapped a direct embedded video for this specific chapter yet. Search visual guides or movies on YouTube in one tap.</p>
-            <a href="${extraSearch}" target="_blank" rel="noopener noreferrer" class="btn-primary">Search Visual Guide on YouTube ↗</a>
+            <div style="font-family:var(--font-read);font-size:1.6rem;margin-bottom:6px;">${esc(b.name)} ${state.ch}</div>
+            <p style="font-size:.85rem;opacity:.82;max-width:320px;margin:0 auto 14px;">No direct embedded film for this chapter yet — explore visual guides on YouTube in one tap.</p>
+            <a href="${extraSearch}" target="_blank" rel="noopener noreferrer" class="btn-primary">Search Visual Guide ↗</a>
           </div>
         </div>`;
         $('videoTitle').textContent = `${b.name} Visual Search`;
-        $('videoDesc').textContent = `Try Matthew or John for exact chapter-synced live-action movies, or explore all ${Object.keys(OVERVIEWS).length} guided books in the Watch tab.`;
+        $('videoDesc').textContent = `Try Matthew or John for chapter-synced films, or browse all ${Object.keys(OVERVIEWS).length} guided books in the Watch tab.`;
       }
       $('openYtBtn').onclick = () => window.open(ytWatchUrl, '_blank', 'noopener,noreferrer');
-    }
-
-    function fmtTime(sec) {
-      const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
-      return h ? `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}` : `${m}:${String(s).padStart(2,'0')}`;
     }
 
     function renderVerses() {
@@ -991,12 +1213,13 @@
           const hl = state.highlights[vk] ? `hl-${state.highlights[vk]}` : '';
           const hit = q && txt.toLowerCase().includes(q) ? 'search-hit' : '';
           const sel = num === selectedVerseNum ? 'selected' : '';
-          const marks = `${state.bookmarks[vk] ? '🔖' : ''}${state.notes[vk] ? '📝' : ''}`;
-          return `<span class="verse ${hl} ${hit} ${sel}" data-v="${num}"><sup class="vnum">${num}</sup>${esc(txt)}${marks ? `<sup class="vmark">${marks}</sup>` : ''} </span>`;
+          const hasNote = state.notes[vk] ? 'has-note' : '';
+          const dot = (state.bookmarks[vk] || state.notes[vk]) ? `<span class="vdot" title="Saved"></span>` : '';
+          return `<span class="verse ${hl} ${hit} ${sel} ${hasNote}" data-v="${num}"><sup class="vnum">${num}</sup>${esc(txt)}${dot} </span>`;
         }
         return '';
       }).join('');
-      cont.innerHTML = html || '<p style="color:var(--muted)">No verses returned for this translation. Try BSB, KJV, or WEB.</p>';
+      cont.innerHTML = html || '<p style="color:var(--muted);text-align:center;">No verses returned for this translation. Try BSB, KJV, or WEB.</p>';
       cont.querySelectorAll('.verse').forEach(el => el.onclick = () => selectVerse(Number(el.dataset.v), el));
       $('readStatus').textContent = `${currentVerses.length} verses · ${transLabel(state.trans)}`;
     }
@@ -1031,7 +1254,7 @@
       audioSourceTrans = null;
 
       const cont = $('verseContainer');
-      cont.textContent = 'Loading Scripture…';
+      cont.innerHTML = '<p style="text-align:center;color:var(--muted);padding:32px 0;">Opening chapter…</p>';
       try {
         const data = await fetchChapter(state.trans, state.book, state.ch);
         currentContent = (data.chapter && data.chapter.content) || [];
@@ -1042,7 +1265,7 @@
       } catch (e) {
         currentContent = [];
         currentVerses = [];
-        cont.innerHTML = `<p style="color:var(--muted)">Could not load ${esc(b.name)} ${state.ch} in ${esc(transLabel(state.trans))} (${esc(e.message)}). Try switching to BSB, KJV, or WEB.</p>`;
+        cont.innerHTML = `<p style="color:var(--muted);text-align:center;padding:24px 0;">Could not load ${esc(b.name)} ${state.ch} in ${esc(transLabel(state.trans))} (${esc(e.message)}). Try BSB, KJV, or WEB.</p>`;
       }
       updateAudioButtons();
       save();
@@ -1113,13 +1336,26 @@
       }
     }
 
-    /* -------- TWO-LAYER AUDIO: 1) REAL HUMAN MP3  2) FIXED VERSE-BY-VERSE SPEECH -------- */
+    /* -------- CUSTOM TWO-LAYER AUDIO ENGINE -------- */
+    function setPlayIcon(isPlaying) {
+      $('mpPlayIcon').innerHTML = isPlaying ? ICON_PAUSE : ICON_PLAY;
+    }
+
+    function openMiniPlayer(title, showNarrators) {
+      $('mpTitle').textContent = title;
+      $('readerSelect').style.display = showNarrators ? 'inline-block' : 'none';
+      $('miniPlayer').classList.add('show');
+      document.body.classList.add('audio-open');
+    }
+
     function stopAllAudio() {
       ttsToken++;
+      audioMode = null;
       if ('speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch (_) {}
       }
       speaking = false;
+      ttsPaused = false;
       ttsQueue = [];
       ttsIdx = 0;
       ttsUtterance = null;
@@ -1128,8 +1364,13 @@
       aud.pause();
       aud.removeAttribute('src');
       aud.load();
-      $('audioBar').classList.remove('show');
-      $('speakBtn').textContent = 'Listen';
+
+      $('miniPlayer').classList.remove('show');
+      document.body.classList.remove('audio-open');
+      $('audioSeek').value = 0;
+      $('mpTime').textContent = '0:00 / 0:00';
+      setPlayIcon(false);
+      $('speakBtnTxt').textContent = 'Listen';
       $('speakBtn').classList.remove('on');
       $('altAudioBtn').classList.remove('on');
       highlightReadingVerse(null);
@@ -1170,9 +1411,47 @@
       return chunks;
     }
 
+    function speakCurrentQueueIndex(myToken) {
+      if (myToken !== ttsToken || audioMode !== 'tts' || ttsPaused) return;
+      if (ttsIdx >= ttsQueue.length) {
+        stopAllAudio();
+        return;
+      }
+      const item = ttsQueue[ttsIdx];
+      highlightReadingVerse(item.vnum);
+      const total = Math.max(1, ttsQueue.length - 1);
+      $('audioSeek').value = Math.round((Math.min(ttsIdx, total) / total) * 100);
+      $('mpTime').textContent = item.vnum ? `Verse ${item.vnum} · ${currentVerses.length}` : 'Intro';
+
+      const u = new SpeechSynthesisUtterance(item.text);
+      const voice = pickEnglishVoice();
+      if (voice) { u.voice = voice; u.lang = voice.lang; }
+      else u.lang = 'en-US';
+      u.rate = Number(state.rate) || 1;
+      u.onend = () => {
+        if (myToken !== ttsToken || ttsPaused) return;
+        ttsIdx++;
+        setTimeout(() => speakCurrentQueueIndex(myToken), 65);
+      };
+      u.onerror = (ev) => {
+        if (myToken !== ttsToken) return;
+        if (ev.error === 'canceled' || ev.error === 'interrupted') return;
+        stopAllAudio();
+        toast('Device voice failed here — try "Human Audio (BSB)".');
+      };
+      ttsUtterance = u;
+      try {
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        window.speechSynthesis.speak(u);
+      } catch (_) {
+        stopAllAudio();
+        toast('Voice blocked by browser. Try "Human Audio (BSB)".');
+      }
+    }
+
     function startSpeechFallback() {
       if (!('speechSynthesis' in window)) {
-        toast('Device voice not supported here. Tap "Human Audio (BSB)" to hear studio narration.');
+        toast('Device voice unavailable here. Tap "Human Audio (BSB)".');
         return;
       }
       if (!currentVerses.length) {
@@ -1180,6 +1459,7 @@
         return;
       }
       stopAllAudio();
+      audioMode = 'tts';
       const myToken = ttsToken;
 
       ttsQueue = [{ vnum: null, text: `${bookObj(state.book).name}, chapter ${state.ch}.` }];
@@ -1188,47 +1468,15 @@
       });
       ttsIdx = 0;
       speaking = true;
-      $('speakBtn').textContent = 'Stop';
+      ttsPaused = false;
+      openMiniPlayer(`${bookObj(state.book).name} ${state.ch} · Device Voice`, false);
+      setPlayIcon(true);
+      $('speakBtnTxt').textContent = 'Stop';
       $('speakBtn').classList.add('on');
       if (currentAudioLinks) $('altAudioBtn').classList.add('on');
 
-      const speakNext = () => {
-        if (myToken !== ttsToken || !speaking) return;
-        if (ttsIdx >= ttsQueue.length) {
-          stopAllAudio();
-          return;
-        }
-        const item = ttsQueue[ttsIdx++];
-        highlightReadingVerse(item.vnum);
-        const u = new SpeechSynthesisUtterance(item.text);
-        const voice = pickEnglishVoice();
-        if (voice) { u.voice = voice; u.lang = voice.lang; }
-        else u.lang = 'en-US';
-        u.rate = Number($('rateSelect').value) || 1;
-        u.onend = () => {
-          if (myToken !== ttsToken) return;
-          setTimeout(speakNext, 60);
-        };
-        u.onerror = (ev) => {
-          if (myToken !== ttsToken) return;
-          if (ev.error === 'canceled' || ev.error === 'interrupted') return;
-          stopAllAudio();
-          toast('Device voice failed on this browser — tap "Human Audio (BSB)" instead.');
-        };
-        ttsUtterance = u;
-        try {
-          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-          window.speechSynthesis.speak(u);
-        } catch (_) {
-          stopAllAudio();
-          toast('Voice blocked by browser. Try "Human Audio (BSB)".');
-        }
-      };
-
       try { window.speechSynthesis.cancel(); } catch (_) {}
-      setTimeout(() => {
-        if (myToken === ttsToken) speakNext();
-      }, 90);
+      setTimeout(() => speakCurrentQueueIndex(myToken), 90);
     }
 
     async function loadAudioTimings(transId, bookId, ch, reader) {
@@ -1248,21 +1496,21 @@
       if (!readers.length) return startSpeechFallback();
 
       stopAllAudio();
+      audioMode = 'mp3';
       audioSourceTrans = sourceTransId;
       const aud = $('bibleAudio');
       const rSel = $('readerSelect');
 
       rSel.innerHTML = readers.map(r => `<option value="${esc(r)}">${esc(r.charAt(0).toUpperCase() + r.slice(1))}</option>`).join('');
-      rSel.style.display = readers.length > 1 ? 'inline-block' : 'none';
+      const hasMulti = readers.length > 1;
+      openMiniPlayer(`${bookObj(state.book).name} ${state.ch} · ${transLabel(sourceTransId)} Audio`, hasMulti);
 
       const loadReader = async (readerKey) => {
         const url = linksObj[readerKey];
         if (!url) return;
         aud.src = url;
-        aud.playbackRate = Number($('rateSelect').value) || 1;
-        $('audioLabel').textContent = `${transLabel(sourceTransId)} Audio`;
-        $('audioBar').classList.add('show');
-        $('speakBtn').textContent = 'Stop';
+        aud.playbackRate = Number(state.rate) || 1;
+        $('speakBtnTxt').textContent = 'Stop';
         $('speakBtn').classList.add('on');
         if (sourceTransId === state.trans) {
           loadAudioTimings(sourceTransId, state.book, state.ch, readerKey);
@@ -1271,8 +1519,10 @@
         }
         try {
           await aud.play();
+          setPlayIcon(true);
         } catch (_) {
-          toast('Tap the Play button on the audio bar below to start listening.');
+          setPlayIcon(false);
+          toast('Tap Play on the player below to start listening.');
         }
       };
 
@@ -1281,11 +1531,7 @@
     }
 
     async function toggleMainListen() {
-      const aud = $('bibleAudio');
-      if (speaking || $('audioBar').classList.contains('show') || !aud.paused) {
-        stopAllAudio();
-        return;
-      }
+      if (audioMode) { stopAllAudio(); return; }
       if (currentAudioLinks && Object.keys(currentAudioLinks).length) {
         await playHumanAudio(currentAudioLinks, state.trans);
       } else {
@@ -1295,16 +1541,16 @@
 
     async function toggleAltAudio() {
       if (currentAudioLinks && Object.keys(currentAudioLinks).length) {
-        if (speaking) { stopAllAudio(); return; }
+        if (audioMode === 'tts') { stopAllAudio(); return; }
         startSpeechFallback();
       } else {
-        toast('Loading BSB studio audio…');
+        toast('Loading BSB studio narration…');
         try {
           const bsbData = await fetchChapter('BSB', state.book, state.ch);
           if (bsbData.thisChapterAudioLinks && Object.keys(bsbData.thisChapterAudioLinks).length) {
             await playHumanAudio(bsbData.thisChapterAudioLinks, 'BSB');
           } else {
-            toast('No studio audio available for this chapter. Using device voice.');
+            toast('No studio audio for this chapter — using device voice.');
             startSpeechFallback();
           }
         } catch (_) {
@@ -1313,9 +1559,64 @@
       }
     }
 
+    $('mpPlayBtn').onclick = () => {
+      if (audioMode === 'mp3') {
+        const aud = $('bibleAudio');
+        if (aud.paused) { aud.play().catch(() => {}); }
+        else { aud.pause(); }
+      } else if (audioMode === 'tts') {
+        if (!ttsPaused) {
+          ttsPaused = true;
+          ttsToken++;
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+          setPlayIcon(false);
+        } else {
+          ttsPaused = false;
+          setPlayIcon(true);
+          const myToken = ++ttsToken;
+          speakCurrentQueueIndex(myToken);
+        }
+      }
+    };
+
+    $('audioSeek').oninput = (e) => {
+      const pct = Number(e.target.value) / 100;
+      if (audioMode === 'mp3') {
+        const aud = $('bibleAudio');
+        if (isFinite(aud.duration) && aud.duration > 0) aud.currentTime = pct * aud.duration;
+      } else if (audioMode === 'tts' && ttsQueue.length) {
+        ttsIdx = Math.min(ttsQueue.length - 1, Math.round(pct * (ttsQueue.length - 1)));
+        if (!ttsPaused) {
+          const myToken = ++ttsToken;
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+          setTimeout(() => speakCurrentQueueIndex(myToken), 50);
+        }
+      }
+    };
+
+    $('mpSpeedBtn').onclick = () => {
+      const idx = SPEEDS.indexOf(Number(state.rate));
+      state.rate = SPEEDS[(idx + 1) % SPEEDS.length];
+      updateSpeedLabel();
+      save();
+      $('bibleAudio').playbackRate = state.rate;
+      if (audioMode === 'tts' && !ttsPaused) {
+        const myToken = ++ttsToken;
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+        setTimeout(() => speakCurrentQueueIndex(myToken), 50);
+      }
+    };
+
+    $('bibleAudio').onplay = () => setPlayIcon(true);
+    $('bibleAudio').onpause = () => { if (audioMode === 'mp3') setPlayIcon(false); };
     $('bibleAudio').ontimeupdate = () => {
+      const aud = $('bibleAudio');
+      if (isFinite(aud.duration) && aud.duration > 0) {
+        $('audioSeek').value = Math.round((aud.currentTime / aud.duration) * 100);
+        $('mpTime').textContent = `${fmtTime(aud.currentTime)} / ${fmtTime(aud.duration)}`;
+      }
       if (!currentAudioTimings || audioSourceTrans !== state.trans) return;
-      const t = $('bibleAudio').currentTime;
+      const t = aud.currentTime;
       let vNum = 0;
       for (let i = 0; i < currentAudioTimings.length; i++) {
         if (t >= currentAudioTimings[i]) vNum = i + 1;
@@ -1325,7 +1626,8 @@
     };
     $('bibleAudio').onended = () => {
       highlightReadingVerse(null);
-      $('speakBtn').textContent = 'Listen';
+      setPlayIcon(false);
+      $('speakBtnTxt').textContent = 'Listen';
       $('speakBtn').classList.remove('on');
     };
     $('bibleAudio').onerror = () => {
@@ -1333,25 +1635,21 @@
       toast('Audio file could not play here — switching to device voice.');
       startSpeechFallback();
     };
-    $('rateSelect').onchange = () => {
-      const r = Number($('rateSelect').value) || 1;
-      $('bibleAudio').playbackRate = r;
-    };
     $('closeAudioBar').onclick = stopAllAudio;
 
-    /* Offline Ambient Warm Pad (Web Audio API) */
+    /* -------- SOFT AMBIENT PAD (WEB AUDIO API) -------- */
     function toggleAmbient() {
       if (!ambientOn) {
         try {
           ambientCtx = ambientCtx || new (window.AudioContext || window.webkitAudioContext)();
           if (ambientCtx.state === 'suspended') ambientCtx.resume().catch(() => {});
           const master = ambientCtx.createGain();
-          master.gain.setValueAtTime(0.001, ambientCtx.currentTime);
-          master.gain.exponentialRampToValueAtTime(0.045, ambientCtx.currentTime + 1.2);
+          master.gain.setValueAtTime(0.0001, ambientCtx.currentTime);
+          master.gain.exponentialRampToValueAtTime(0.032, ambientCtx.currentTime + 1.8);
           const filter = ambientCtx.createBiquadFilter();
           filter.type = 'lowpass';
-          filter.frequency.value = 420;
-          [130.81, 196.0, 261.63].forEach(freq => {
+          filter.frequency.value = 340;
+          [130.81, 196.0, 293.66].forEach(freq => {
             const osc = ambientCtx.createOscillator();
             osc.type = 'sine';
             osc.frequency.value = freq;
@@ -1363,7 +1661,7 @@
           ambientGain = master;
           ambientOn = true;
           $('ambientBtn').classList.add('on');
-          $('ambientBtn').textContent = 'Sound On';
+          $('ambientTxt').textContent = 'On';
         } catch (_) { toast('Audio blocked by browser.'); }
       } else {
         const ctxToClose = ambientCtx;
@@ -1372,15 +1670,15 @@
         ambientGain = null;
         ambientOn = false;
         $('ambientBtn').classList.remove('on');
-        $('ambientBtn').textContent = 'Sound';
+        $('ambientTxt').textContent = 'Sound';
         if (gainToFade && ctxToClose) {
-          gainToFade.gain.exponentialRampToValueAtTime(0.0001, ctxToClose.currentTime + 0.4);
-          setTimeout(() => { ctxToClose.close().catch(() => {}); }, 450);
+          gainToFade.gain.exponentialRampToValueAtTime(0.0001, ctxToClose.currentTime + 0.5);
+          setTimeout(() => { ctxToClose.close().catch(() => {}); }, 550);
         }
       }
     }
 
-    /* Commentary (Matthew Henry via bible.helloao.org) */
+    /* -------- COMMENTARY -------- */
     async function toggleCommentary() {
       const box = $('commentaryBox');
       if (box.classList.contains('show')) { box.classList.remove('show'); return; }
@@ -1391,14 +1689,14 @@
         if (!res.ok) throw new Error('Unavailable');
         const data = await res.json();
         const items = (data.chapter && data.chapter.content) || [];
-        const text = items.slice(0, 8).map(it => `<p style="margin-bottom:8px;">${esc(extractVerseText(it.content))}</p>`).join('');
-        box.innerHTML = `<strong style="display:block;margin-bottom:6px;color:var(--accent);">Matthew Henry Commentary — ${bookObj(state.book).name} ${state.ch}</strong>${text || 'No notes returned.'}`;
+        const text = items.slice(0, 8).map(it => `<p style="margin-bottom:10px;">${esc(extractVerseText(it.content))}</p>`).join('');
+        box.innerHTML = `<strong style="display:block;margin-bottom:8px;color:var(--accent);font-family:var(--font-read);font-size:1.15rem;font-weight:600;">Matthew Henry — ${bookObj(state.book).name} ${state.ch}</strong>${text || 'No notes returned.'}`;
       } catch (_) {
         box.innerHTML = 'Study commentary is unavailable for this chapter right now.';
       }
     }
 
-    /* Mark Chapter Read & Streak */
+    /* -------- MARK READ & STREAK -------- */
     function markRead() {
       const rk = `${state.book}.${state.ch}`;
       state.readChapters[rk] = true;
@@ -1414,7 +1712,7 @@
       toast(`Marked ${bookObj(state.book).name} ${state.ch} read · ${state.streak}-day streak`);
     }
 
-    /* Watch Library */
+    /* -------- WATCH LIBRARY, SANCTUARY, JOURNAL, PLAN -------- */
     function renderLibrary() {
       $('statFilms').textContent = Object.values(MOVIES).filter(m => !m.onlyCh).length;
       $('statGuides').textContent = Object.keys(OVERVIEWS).length;
@@ -1426,15 +1724,15 @@
               <img src="https://i.ytimg.com/vi/${m.id}/hqdefault.jpg" alt="${esc(m.title)}" loading="lazy" />
               <span class="thumb-badge">${esc(m.duration)}</span>
             </div>
-            <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <div style="margin-top:12px;">
               <span class="tag">${m.chapters ? 'Chapter-Synced' : (m.onlyCh ? 'Preview Clip' : 'Full Film')}</span>
             </div>
-            <h3 style="margin:6px 0 4px;font-size:1.02rem;">${esc(m.title)}</h3>
-            <p style="font-size:.82rem;color:var(--muted);line-height:1.45;">${esc(m.desc)}</p>
+            <h3 style="margin:8px 0 4px;font-size:1rem;font-weight:600;">${esc(m.title)}</h3>
+            <p style="font-size:.82rem;color:var(--muted);line-height:1.5;">${esc(m.desc)}</p>
           </div>
           <div style="display:flex;gap:8px;">
             <button class="btn-primary" style="flex:1;" onclick="goTo('${bid}',1,'watch','movie')">Watch</button>
-            <button class="btn-ghost" onclick="goTo('${bid}',1,'split','movie')">Split Mode</button>
+            <button class="btn-ghost" onclick="goTo('${bid}',1,'split','movie')">Split View</button>
           </div>
         </div>
       `).join('');
@@ -1451,8 +1749,8 @@
                   <img src="https://i.ytimg.com/vi/${o.id}/hqdefault.jpg" alt="${esc(o.label)}" loading="lazy" />
                   <span class="thumb-badge">${b.t}</span>
                 </div>
-                <h3 style="margin:10px 0 4px;font-size:1rem;">${esc(o.label)}</h3>
-                <p style="font-size:.8rem;color:var(--muted);">BibleProject Animated Overview</p>
+                <h3 style="margin:12px 0 4px;font-size:.98rem;font-weight:600;">${esc(o.label)}</h3>
+                <p style="font-size:.8rem;color:var(--muted);">BibleProject Animated Guide</p>
               </div>
               <div style="display:flex;gap:8px;">
                 <button class="btn-primary" style="flex:1;" onclick="goTo('${bid}',${startCh},'watch','overview')">Watch</button>
@@ -1472,8 +1770,8 @@
         return `<div class="item-card">
           <div>
             <span class="tag">${esc(s.tag)}</span>
-            <h3 style="margin:8px 0 4px;font-family:var(--font-read);font-size:1.5rem;">${esc(s.title)}</h3>
-            <p style="font-size:.84rem;color:var(--muted);line-height:1.5;">${esc(s.note)}</p>
+            <h3 style="margin:10px 0 6px;font-family:var(--font-read);font-size:1.55rem;font-weight:500;">${esc(s.title)}</h3>
+            <p style="font-size:.84rem;color:var(--muted);line-height:1.58;">${esc(s.note)}</p>
           </div>
           <button class="btn-primary" onclick="goTo('${s.book}',${s.ch},'split','${mov ? 'movie' : 'overview'}')">Open ${b.name} ${s.ch} →</button>
         </div>`;
@@ -1489,29 +1787,30 @@
       $('prayerList').innerHTML = state.prayers.length ? state.prayers.map((p, i) => `
         <div class="list-item">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:.76rem;color:var(--muted);">${esc(p.date)}</strong>
+            <strong style="font-size:.75rem;color:var(--muted);font-weight:500;">${esc(p.date)}</strong>
             <div style="display:flex;gap:6px;">
-              <button class="scene-chip ${p.answered ? 'active' : ''}" onclick="togglePrayer(${i})">${p.answered ? 'Answered ✓' : 'Mark Answered'}</button>
+              <button class="scene-chip ${p.answered ? 'active' : ''}" onclick="togglePrayer(${i})">${p.answered ? 'Answered ✓' : 'Answered'}</button>
               <button class="scene-chip" onclick="delPrayer(${i})">Delete</button>
             </div>
           </div>
-          <p style="font-size:.9rem;line-height:1.5;${p.answered ? 'opacity:.65;' : ''}">${esc(p.text)}</p>
+          <p style="font-size:.9rem;line-height:1.55;${p.answered ? 'opacity:.62;' : ''}">${esc(p.text)}</p>
         </div>
-      `).join('') : '<p style="font-size:.86rem;color:var(--muted);margin-top:8px;">No prayers yet. Add your first note above.</p>';
+      `).join('') : '<p style="font-size:.86rem;color:var(--muted);margin-top:8px;">No prayers yet. Add a quiet thought above.</p>';
 
+      const hlNames = { gold: 'Sand', rose: 'Blush', sage: 'Sage', sky: 'Mist Blue' };
       $('notesList').innerHTML = noteKeys.length ? noteKeys.map(vk => {
         const [bid, ch, v] = vk.split('.');
         const b = bookObj(bid);
-        const badges = `${state.bookmarks[vk] ? '🔖 ' : ''}${state.highlights[vk] ? `● ${state.highlights[vk]} ` : ''}`;
+        const badges = `${state.bookmarks[vk] ? 'Saved · ' : ''}${state.highlights[vk] ? `${hlNames[state.highlights[vk]] || state.highlights[vk]} ` : ''}`;
         return `<div class="list-item">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>${b.name} ${ch}:${v}</strong>
-            <button class="scene-chip" onclick="goTo('${bid}',${Number(ch)},'split')">Open</button>
+            <strong style="font-weight:600;font-size:.92rem;">${b.name} ${ch}:${v}</strong>
+            <button class="scene-chip" onclick="goTo('${bid}',${Number(ch)},'read')">Open</button>
           </div>
-          ${badges ? `<span style="font-size:.76rem;color:var(--muted);">${esc(badges)}</span>` : ''}
-          ${state.notes[vk] ? `<p style="font-size:.88rem;line-height:1.45;">${esc(state.notes[vk])}</p>` : ''}
+          ${badges ? `<span style="font-size:.75rem;color:var(--muted);">${esc(badges.replace(/ · $/, ''))}</span>` : ''}
+          ${state.notes[vk] ? `<p style="font-size:.88rem;line-height:1.55;">${esc(state.notes[vk])}</p>` : ''}
         </div>`;
-      }).join('') : '<p style="font-size:.86rem;color:var(--muted);">Tap any verse while reading to highlight, bookmark, or save a personal note.</p>';
+      }).join('') : '<p style="font-size:.86rem;color:var(--muted);">Tap any verse while reading to highlight, save, or write a reflection.</p>';
     }
 
     function togglePrayer(i) { state.prayers[i].answered = !state.prayers[i].answered; save(); renderJournal(); }
@@ -1524,9 +1823,9 @@
         <div class="item-card">
           <div>
             <span class="tag">Day ${p.day}${state.planDone[p.day] ? ' · Done ✓' : ''}</span>
-            <h3 style="margin:8px 0 4px;font-family:var(--font-read);font-size:1.45rem;">${esc(p.title)}</h3>
-            <p style="font-size:.8rem;font-weight:600;color:var(--accent);margin-bottom:4px;">${esc(p.ref)}</p>
-            <p style="font-size:.83rem;color:var(--muted);line-height:1.45;">${esc(p.desc)}</p>
+            <h3 style="margin:10px 0 4px;font-family:var(--font-read);font-size:1.5rem;font-weight:500;">${esc(p.title)}</h3>
+            <p style="font-size:.8rem;font-weight:500;color:var(--accent);margin-bottom:6px;">${esc(p.ref)}</p>
+            <p style="font-size:.83rem;color:var(--muted);line-height:1.5;">${esc(p.desc)}</p>
           </div>
           <div style="display:flex;gap:8px;">
             <button class="btn-primary" style="flex:1;" onclick="goTo('${p.book}',${p.ch},'${p.mode}','${p.vtype}')">Open Story</button>
@@ -1537,15 +1836,15 @@
     }
     function togglePlan(d) { state.planDone[d] = !state.planDone[d]; save(); renderPlan(); }
 
-    /* Verse Card Studio */
+    /* -------- VERSE CARD STUDIO (CALM PALETTES) -------- */
     function openModal(id) { $(id).classList.add('show'); }
     function closeModal(id) { $(id).classList.remove('show'); }
     function drawVerseCard() {
       const pal = {
-        burgundy: ['#6e2438', '#33111c', '#f8efe4', '#dfbd7e'],
-        midnight: ['#161321', '#0b0910', '#f3ede3', '#d4a66a'],
-        parchment: ['#faf5ea', '#ede2ce', '#261e1a', '#7c2e43'],
-        forest: ['#21413a', '#10211d', '#f1f2ea', '#ccb072']
+        mist: ['#e5ede7', '#f4f6f2', '#26322d', '#547369'],
+        sand: ['#ece4d6', '#f7f3ec', '#342d26', '#746c56'],
+        dusk: ['#1d2729', '#151b1d', '#e5ece9', '#90b2a6'],
+        clay: ['#efe5e1', '#f7f2f0', '#3d302c', '#8e6d63']
       }[activeCardPalette];
       const canvas = $('verseCanvas');
       const ctx = canvas.getContext('2d');
@@ -1553,8 +1852,8 @@
       grad.addColorStop(0, pal[0]); grad.addColorStop(1, pal[1]);
       ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1080);
 
-      ctx.strokeStyle = pal[3]; ctx.globalAlpha = 0.4; ctx.lineWidth = 4;
-      ctx.strokeRect(64, 64, 952, 952);
+      ctx.strokeStyle = pal[3]; ctx.globalAlpha = 0.28; ctx.lineWidth = 2;
+      ctx.strokeRect(72, 72, 936, 936);
       ctx.globalAlpha = 1;
 
       ctx.fillStyle = pal[2]; ctx.textAlign = 'center';
@@ -1563,27 +1862,31 @@
       let lines = [], cur = '';
       for (const w of words) {
         const test = cur ? cur + ' ' + w : w;
-        if (ctx.measureText(test).width > 820) { lines.push(cur); cur = w; } else cur = test;
+        if (ctx.measureText(test).width > 800) { lines.push(cur); cur = w; } else cur = test;
       }
       if (cur) lines.push(cur);
       lines = lines.slice(0, 11);
-      const lh = 72, startY = 540 - ((lines.length - 1) * lh) / 2;
+      const lh = 76, startY = 530 - ((lines.length - 1) * lh) / 2;
       lines.forEach((l, i) => ctx.fillText(l, 540, startY + i * lh));
 
       ctx.fillStyle = pal[3];
-      ctx.font = '600 28px Inter, system-ui, sans-serif';
-      const ref = `${bookObj(state.book).name} ${state.ch}:${selectedVerseNum} (${transLabel(state.trans)})`.toUpperCase();
-      ctx.fillText(ref, 540, Math.min(930, startY + lines.length * lh + 54));
+      ctx.font = '500 26px Inter, system-ui, sans-serif';
+      const ref = `${bookObj(state.book).name} ${state.ch}:${selectedVerseNum}  ·  ${transLabel(state.trans)}`.toUpperCase();
+      ctx.fillText(ref, 540, Math.min(915, startY + lines.length * lh + 56));
 
-      ctx.globalAlpha = 0.65;
-      ctx.font = '500 20px Inter, system-ui, sans-serif';
-      ctx.fillText('KORABIBLE · VISUAL BIBLE', 540, 986);
+      ctx.globalAlpha = 0.6;
+      ctx.font = '400 19px Inter, system-ui, sans-serif';
+      ctx.fillText('KORABIBLE', 540, 976);
       ctx.globalAlpha = 1;
     }
 
-    /* Wire Events */
+    /* -------- WIRE EVENTS -------- */
     document.querySelectorAll('[data-view]').forEach(btn => btn.onclick = () => switchView(btn.dataset.view));
     document.querySelectorAll('[data-mode]').forEach(btn => btn.onclick = () => setMode(btn.dataset.mode));
+    document.querySelectorAll('[data-set-theme]').forEach(btn => btn.onclick = () => {
+      state.theme = btn.dataset.setTheme;
+      applyTheme(); save();
+    });
     document.querySelectorAll('#videoTabs [data-vtype]').forEach(btn => btn.onclick = () => { state.vtype = btn.dataset.vtype; save(); renderVideo(); });
     $('bookSelect').onchange = e => { state.book = e.target.value; state.ch = 1; renderChapter(); };
     $('chapterSelect').onchange = e => { state.ch = Number(e.target.value); renderChapter(); };
@@ -1601,11 +1904,6 @@
     $('commentaryBtn').onclick = toggleCommentary;
     $('markReadBtn').onclick = markRead;
 
-    $('themeBtn').onclick = () => {
-      const order = ['parchment', 'midnight', 'linen'];
-      state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
-      applyTheme(); save();
-    };
     $('settingsBtn').onclick = () => openModal('settingsModal');
     $('fontSizeRange').oninput = e => { state.fontSize = Number(e.target.value); applyFont(); save(); };
     $('fontToggleBtn').onclick = () => { state.sans = !state.sans; applyFont(); save(); };
@@ -1613,7 +1911,7 @@
     document.querySelectorAll('.swatch').forEach(sw => sw.onclick = () => {
       if (!selectedVerseNum) return;
       state.highlights[verseKey(state.book, state.ch, selectedVerseNum)] = sw.dataset.hl;
-      save(); renderVerses(); toast('Verse highlighted');
+      save(); renderVerses(); toast('Highlight saved');
     });
     $('vbClearHl').onclick = () => {
       if (!selectedVerseNum) return;
@@ -1624,12 +1922,12 @@
       if (!selectedVerseNum) return;
       const vk = verseKey(state.book, state.ch, selectedVerseNum);
       if (state.bookmarks[vk]) delete state.bookmarks[vk]; else state.bookmarks[vk] = true;
-      save(); renderVerses(); toast(state.bookmarks[vk] ? 'Bookmarked' : 'Bookmark removed');
+      save(); renderVerses(); toast(state.bookmarks[vk] ? 'Verse saved' : 'Removed');
     };
     $('vbNote').onclick = () => {
       if (!selectedVerseNum) return;
       const vk = verseKey(state.book, state.ch, selectedVerseNum);
-      $('noteModalTitle').textContent = `Note · ${bookObj(state.book).name} ${state.ch}:${selectedVerseNum}`;
+      $('noteModalTitle').textContent = `${bookObj(state.book).name} ${state.ch}:${selectedVerseNum}`;
       $('noteModalVerse').textContent = getSelectedVerseText();
       $('noteModalInput').value = state.notes[vk] || '';
       openModal('noteModal');
@@ -1654,7 +1952,7 @@
     };
     $('vbCopy').onclick = async () => {
       const txt = `"${getSelectedVerseText()}" — ${bookObj(state.book).name} ${state.ch}:${selectedVerseNum} (${transLabel(state.trans)})`;
-      try { await navigator.clipboard.writeText(txt); toast('Copied to clipboard'); } catch (_) { toast('Copy blocked'); }
+      try { await navigator.clipboard.writeText(txt); toast('Copied'); } catch (_) { toast('Copy blocked'); }
     };
     $('vbClose').onclick = clearVerseSelection;
 
@@ -1678,8 +1976,10 @@
       r.onload = () => {
         try {
           state = Object.assign({}, defaultState, JSON.parse(r.result));
+          if (LEGACY_THEMES[state.theme]) state.theme = LEGACY_THEMES[state.theme];
+          if (!THEME_META_COLORS[state.theme]) state.theme = 'mist';
           if (!TRANS_MAP[state.trans]) state.trans = 'BSB';
-          save(); applyTheme(); applyFont(); populateSelectors(); setMode(state.mode); renderChapter();
+          save(); applyTheme(); applyFont(); updateSpeedLabel(); populateSelectors(); setMode(state.mode); renderChapter();
           closeModal('settingsModal'); toast('Backup imported');
         } catch (_) { toast('Invalid JSON file'); }
       };
@@ -1696,9 +1996,10 @@
       }
     });
 
-    /* Init */
+    /* -------- INIT -------- */
     applyTheme();
     applyFont();
+    updateSpeedLabel();
     populateSelectors();
     renderSanctuary();
     setMode(state.mode);
